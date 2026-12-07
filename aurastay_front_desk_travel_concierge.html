@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AuraStay Front Desk & Travel Concierge | 5-Star Reception AI</title>
-  <!-- Tailwind CSS via CDN -->
+  <title>AuraStay Hotel & Travel Concierge — Virtual Front Desk</title>
+  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Inter & Playfair Display -->
+  <!-- Clean, High-Legibility Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
-  <!-- Font Awesome 6 -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <!-- Font Awesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
 
   <script>
@@ -19,18 +19,16 @@
         extend: {
           fontFamily: {
             sans: ['Inter', 'sans-serif'],
-            serif: ['Playfair Display', 'serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
           },
           colors: {
-            luxury: {
+            brand: {
               ivory: '#FAF8F5',
-              navy: '#16213E',
-              navyLight: '#1F2F56',
-              teal: '#144E5A',
+              teal: '#0F4C5C',
+              tealDark: '#0A3642',
+              tealLight: '#E6F1F4',
               gold: '#C59B27',
-              goldHover: '#B0881E',
-              goldSoft: '#F6EED9',
-              sand: '#F2EFE9',
+              goldLight: '#FBF6E8',
             }
           }
         }
@@ -39,531 +37,410 @@
   </script>
 
   <style>
-    ::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
-    }
-    ::-webkit-scrollbar-track {
-      background: transparent;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #cbd5e1;
-      border-radius: 9999px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #94a3b8;
-    }
+    /* Clean custom scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
 
-    @keyframes msgReveal {
-      from {
-        opacity: 0;
-        transform: translateY(10px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
+    /* Smooth message entrance */
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
     }
+    .msg-enter { animation: fadeSlideUp 0.22s ease-out forwards; }
 
-    .msg-animate {
-      animation: msgReveal 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
-
-    .typing-dot {
-      animation: typingPulse 1.4s infinite ease-in-out both;
-    }
-    .typing-dot:nth-child(1) { animation-delay: -0.32s; }
-    .typing-dot:nth-child(2) { animation-delay: -0.16s; }
-
-    @keyframes typingPulse {
+    /* Typing dots */
+    @keyframes bounceDot {
       0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
       40% { transform: scale(1); opacity: 1; }
     }
+    .dot-1 { animation: bounceDot 1.3s infinite ease-in-out -0.32s; }
+    .dot-2 { animation: bounceDot 1.3s infinite ease-in-out -0.16s; }
+    .dot-3 { animation: bounceDot 1.3s infinite ease-in-out 0s; }
 
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
-    }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
-    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
 </head>
-<body class="bg-luxury-ivory text-slate-800 font-sans antialiased min-h-screen flex flex-col">
+<body class="bg-brand-ivory text-slate-800 font-sans antialiased min-h-screen flex flex-col">
 
-  <!-- Top Luxury Front-Desk Header -->
-  <header class="bg-luxury-navy text-white shadow-md sticky top-0 z-30 border-b border-white/10">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-      <!-- Hotel Brand & Reception Desk Status -->
-      <div class="flex items-center space-x-3">
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-luxury-gold to-amber-600 flex items-center justify-center text-luxury-navy shadow-md">
+  <!-- Top Navigation Header -->
+  <header class="bg-brand-teal text-white shadow-sm sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <!-- Brand Identity -->
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-brand-gold text-brand-tealDark flex items-center justify-center shadow-sm">
           <i class="fa-solid fa-bell-concierge text-lg"></i>
         </div>
         <div>
-          <div class="flex items-center space-x-2">
-            <h1 class="font-serif text-lg sm:text-xl font-bold tracking-wide text-white">AuraStay</h1>
-            <span class="hidden sm:inline-block text-[11px] uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-white/10 text-amber-200 border border-amber-400/30 font-semibold">
-              Front Desk & Travel Concierge
+          <div class="flex items-center gap-2">
+            <h1 class="font-display font-bold text-lg tracking-tight">AuraStay Concierge</h1>
+            <span class="hidden sm:inline-flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-white/15 text-emerald-200">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+              Online • 24/7 Front Desk
             </span>
           </div>
-          <p class="text-xs text-slate-300 flex items-center gap-1.5">
-            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-            <span>Reception Desk Live • Instant Reservations, Travel Plans & Guest Services</span>
-          </p>
+          <p class="text-xs text-slate-200">5-Star Hotel Reception, Room Reservations &amp; Travel Planner</p>
         </div>
       </div>
 
-      <!-- Header Quick Actions & Sidebar Drawer Controls -->
-      <div class="flex items-center space-x-2 sm:space-x-3">
+      <!-- Header Controls -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Mobile Guest Folio Toggle -->
         <button
-          onclick="openSidebarTab('folio')"
-          class="inline-flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold bg-white/10 hover:bg-white/20 text-white border border-white/15 transition cursor-pointer"
+          type="button"
+          onclick="openRightPanel('folio')"
+          class="lg:hidden inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-semibold transition cursor-pointer"
         >
-          <i class="fa-solid fa-suitcase-rolling text-luxury-gold"></i>
-          <span class="hidden sm:inline">Guest Folio</span>
-          <span id="headerFolioBadge" class="px-1.5 py-0.5 text-[10px] rounded-full bg-luxury-gold text-luxury-navy font-bold">0</span>
+          <i class="fa-solid fa-receipt text-brand-gold"></i>
+          <span>Folio</span>
+          <span id="mobileFolioCount" class="px-1.5 py-0.5 text-[10px] rounded-full bg-brand-gold text-brand-tealDark font-bold">0</span>
         </button>
 
+        <!-- Internship QA & Analytics Toggle -->
         <button
-          onclick="openSidebarTab('analytics')"
-          class="inline-flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold bg-luxury-gold hover:bg-luxury-goldHover text-luxury-navy transition shadow-sm cursor-pointer"
+          type="button"
+          onclick="openRightPanel('analytics')"
+          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-brand-gold hover:bg-amber-400 text-brand-tealDark text-xs font-bold transition shadow-sm cursor-pointer"
         >
-          <i class="fa-solid fa-chart-line"></i>
-          <span class="hidden md:inline">Internship QA & Analytics</span>
-          <span class="md:hidden">QA & Stats</span>
+          <i class="fa-solid fa-chart-simple"></i>
+          <span class="hidden sm:inline">Internship QA &amp; Analytics</span>
+          <span class="sm:hidden">QA</span>
+        </button>
+
+        <!-- Clean Reset Chat Button -->
+        <button
+          type="button"
+          onclick="resetChatOnly()"
+          title="Start a fresh conversation"
+          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-semibold transition cursor-pointer"
+        >
+          <i class="fa-solid fa-rotate-right"></i>
+          <span class="hidden sm:inline">Reset Chat</span>
         </button>
       </div>
     </div>
   </header>
 
-  <!-- Main Reception Workspace -->
-  <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-5 grid grid-cols-1 lg:grid-cols-12 gap-5 relative">
+  <!-- Main Spacious Two-Column Layout -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-4 sm:py-5 grid grid-cols-1 lg:grid-cols-12 gap-5">
 
-    <!-- Left / Primary Column: Human-Like Front Desk Chat Area -->
-    <section class="lg:col-span-8 flex flex-col bg-white rounded-2xl shadow-lg border border-slate-200/90 overflow-hidden h-[calc(100vh-6.75rem)] min-h-[550px]">
+    <!-- LEFT / MAIN COLUMN (70% -> 8 cols): Clean Chat Interface -->
+    <section class="lg:col-span-8 flex flex-col bg-white rounded-2xl shadow-sm border border-slate-200/90 overflow-hidden h-[calc(100vh-6.5rem)] min-h-[540px]">
 
-      <!-- Receptionist Persona Banner -->
-      <div class="bg-gradient-to-r from-luxury-navy via-luxury-navyLight to-luxury-teal px-4 sm:px-6 py-3 text-white flex items-center justify-between border-b border-white/10">
+      <!-- Concierge Persona Bar -->
+      <div class="px-4 sm:px-6 py-3 bg-slate-50/90 border-b border-slate-200/80 flex items-center justify-between">
         <div class="flex items-center gap-3">
           <div class="relative">
-            <div class="w-10 h-10 rounded-full bg-luxury-goldSoft text-luxury-navy flex items-center justify-center font-serif font-bold text-lg shadow ring-2 ring-luxury-gold/60">
+            <div class="w-10 h-10 rounded-full bg-brand-teal text-white font-display font-bold text-base flex items-center justify-center shadow-sm">
               A
             </div>
-            <span class="absolute bottom-0 right-0 w-3 h-3 rounded-full bg-emerald-400 ring-2 ring-luxury-navy" title="Online"></span>
+            <span class="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-emerald-500 ring-2 ring-white"></span>
           </div>
           <div>
-            <div class="flex items-center gap-2">
-              <h2 class="text-sm font-bold tracking-wide">Aria — Senior Front Desk Concierge</h2>
-              <span class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-200 border border-emerald-400/30 font-semibold">Online</span>
-            </div>
-            <p class="text-[11px] text-slate-300">Room Advisory • Confirmed Bookings • Sightseeing Planner • Spa & Room Service</p>
+            <h2 class="font-display font-bold text-sm text-slate-900">Aria — Virtual Receptionist &amp; Travel Concierge</h2>
+            <p class="text-xs text-slate-500">Instant Room Bookings • Curated Sightseeing • Spa &amp; Dining • Guest Services</p>
           </div>
         </div>
+        <button
+          type="button"
+          onclick="sendQuick('Speak with Duty Manager')"
+          class="text-xs font-semibold px-3 py-1.5 rounded-xl bg-white hover:bg-brand-goldLight text-brand-teal border border-slate-200 transition flex items-center gap-1.5 cursor-pointer"
+        >
+          <i class="fa-solid fa-headset text-brand-gold"></i>
+          <span class="hidden sm:inline">Human Desk</span>
+        </button>
+      </div>
 
-        <div class="flex items-center gap-2">
-          <button
-            onclick="triggerQuickPrompt('Talk to front desk manager')"
-            title="Escalate to Human Front Desk Manager"
-            class="text-xs px-2.5 py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-200 border border-amber-400/30 transition flex items-center gap-1.5 cursor-pointer"
-          >
-            <i class="fa-solid fa-headset"></i>
-            <span class="hidden sm:inline">Live Desk</span>
-          </button>
-          <button
-            onclick="resetConversationOnly()"
-            title="Start Fresh Reception Chat"
-            class="text-xs px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-slate-100 transition flex items-center gap-1.5 cursor-pointer"
-          >
-            <i class="fa-solid fa-rotate-right"></i>
-            <span class="hidden sm:inline">New Chat</span>
-          </button>
+      <!-- Chat Message History -->
+      <div id="chatStream" class="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4 bg-brand-ivory/50">
+        <!-- Messages rendered here -->
+      </div>
+
+      <!-- Subtle Typing Indicator -->
+      <div id="typingBox" class="hidden px-6 py-2 bg-brand-ivory/50">
+        <div class="inline-flex items-center gap-2 bg-white border border-slate-200 px-3.5 py-2 rounded-2xl rounded-bl-sm shadow-xs text-xs text-slate-500">
+          <span>Aria is typing</span>
+          <span class="w-1.5 h-1.5 rounded-full bg-brand-teal dot-1"></span>
+          <span class="w-1.5 h-1.5 rounded-full bg-brand-teal dot-2"></span>
+          <span class="w-1.5 h-1.5 rounded-full bg-brand-teal dot-3"></span>
         </div>
       </div>
 
-      <!-- Chat Message Stream -->
-      <div id="chatMessages" class="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4 bg-luxury-ivory/70">
-        <!-- Dynamic messages rendered here -->
+      <!-- Always-Accessible Quick Actions Bar -->
+      <div id="quickChipsStrip" class="px-4 py-2.5 bg-white border-t border-slate-100 flex items-center gap-2 overflow-x-auto no-scrollbar">
+        <!-- Updated dynamically -->
       </div>
 
-      <!-- Typing Indicator -->
-      <div id="typingIndicator" class="hidden px-6 py-2 bg-luxury-ivory/70">
-        <div class="inline-flex items-center gap-2 bg-white border border-slate-200 px-4 py-2.5 rounded-2xl rounded-bl-sm shadow-sm">
-          <span class="text-xs text-slate-500 font-medium mr-1">Aria is checking the reception ledger</span>
-          <span class="w-2 h-2 rounded-full bg-luxury-gold typing-dot"></span>
-          <span class="w-2 h-2 rounded-full bg-luxury-gold typing-dot"></span>
-          <span class="w-2 h-2 rounded-full bg-luxury-gold typing-dot"></span>
-        </div>
-      </div>
-
-      <!-- Contextual Quick-Reply Chips Bar -->
-      <div id="quickChipsBar" class="px-4 py-2.5 bg-white border-t border-slate-100 flex items-center gap-2 overflow-x-auto no-scrollbar">
-        <!-- Populated dynamically based on conversation context -->
-      </div>
-
-      <!-- Receptionist Message Input Form -->
-      <form id="chatForm" onsubmit="handleUserSubmit(event)" class="p-3 sm:p-4 bg-white border-t border-slate-200 flex items-center gap-2.5">
+      <!-- Message Composer -->
+      <form onsubmit="handleFormSubmit(event)" class="p-3 sm:p-4 bg-white border-t border-slate-200 flex items-center gap-2.5">
         <input
-          id="userInput"
+          id="chatInput"
           type="text"
           autocomplete="off"
-          placeholder="Ask Aria: 'Suggest a room for 2 adults', 'Plan a 2-day trip', 'Book spa at 6 PM', 'Express check-in'..."
-          class="flex-1 bg-slate-50 border border-slate-200 focus:border-luxury-teal focus:ring-2 focus:ring-luxury-teal/20 rounded-xl px-4 py-3 text-sm text-slate-800 placeholder-slate-400 outline-none transition"
+          placeholder="Type a message (e.g., 'Book a room', 'Plan a 2 day trip', 'Book spa', 'Check in')..."
+          class="flex-1 bg-slate-50 border border-slate-200 focus:border-brand-teal focus:bg-white focus:ring-2 focus:ring-brand-teal/15 rounded-xl px-4 py-3 text-sm text-slate-800 placeholder-slate-400 outline-none transition"
         />
         <button
           type="submit"
-          aria-label="Send message"
-          class="bg-luxury-navy hover:bg-luxury-teal text-white px-5 py-3 rounded-xl font-semibold text-sm transition shadow-sm flex items-center gap-2 shrink-0 cursor-pointer"
+          class="px-5 py-3 rounded-xl bg-brand-teal hover:bg-brand-tealDark text-white font-semibold text-sm transition shadow-xs flex items-center gap-2 shrink-0 cursor-pointer"
         >
-          <span class="hidden sm:inline">Send</span>
+          <span>Send</span>
           <i class="fa-solid fa-paper-plane text-xs"></i>
         </button>
       </form>
     </section>
 
-    <!-- Right Column (Desktop) / Slide-over Drawer (Mobile): Dual-Tab Guest Folio & Internship Analytics -->
+    <!-- RIGHT COLUMN (30% -> 4 cols): Guest Folio & Internship QA/Analytics -->
     <aside
-      id="rightSidebar"
-      class="hidden lg:flex lg:col-span-4 flex-col bg-white rounded-2xl shadow-lg border border-slate-200/90 overflow-hidden h-[calc(100vh-6.75rem)] min-h-[550px]"
+      id="rightPanel"
+      class="hidden lg:flex lg:col-span-4 flex-col bg-white rounded-2xl shadow-sm border border-slate-200/90 overflow-hidden h-[calc(100vh-6.5rem)] min-h-[540px]"
     >
-      <!-- Dual-Tab Navigation Bar -->
-      <div class="bg-luxury-navy text-white px-3 pt-3 pb-0 border-b border-white/10">
-        <div class="flex items-center justify-between px-2 mb-2.5">
-          <span class="text-[10px] uppercase tracking-widest text-luxury-gold font-bold">AuraStay Reception Console</span>
-          <button onclick="closeMobileSidebar()" class="lg:hidden text-slate-300 hover:text-white p-1 rounded-lg">
-            <i class="fa-solid fa-xmark text-lg"></i>
-          </button>
-        </div>
-        <div class="grid grid-cols-2 gap-1.5">
+      <!-- Clean Two-Tab Switcher -->
+      <div class="p-2.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between gap-2">
+        <div class="grid grid-cols-2 gap-1.5 flex-1 bg-slate-200/70 p-1 rounded-xl">
           <button
-            id="tabBtnFolio"
-            onclick="switchSidebarTab('folio')"
-            class="py-2.5 px-3 rounded-t-xl text-xs font-bold flex items-center justify-center gap-1.5 transition cursor-pointer bg-white text-luxury-navy"
+            id="tabFolioBtn"
+            type="button"
+            onclick="switchTab('folio')"
+            class="py-2 px-3 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1.5 cursor-pointer bg-white text-brand-teal shadow-xs"
           >
-            <i class="fa-solid fa-file-invoice-dollar text-luxury-gold"></i>
-            <span>My Itinerary & Folio</span>
+            <i class="fa-solid fa-suitcase-rolling text-brand-gold"></i>
+            <span>Guest Folio</span>
           </button>
           <button
-            id="tabBtnAnalytics"
-            onclick="switchSidebarTab('analytics')"
-            class="py-2.5 px-3 rounded-t-xl text-xs font-bold flex items-center justify-center gap-1.5 transition cursor-pointer bg-white/10 text-slate-200 hover:bg-white/20"
+            id="tabAnalyticsBtn"
+            type="button"
+            onclick="switchTab('analytics')"
+            class="py-2 px-3 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1.5 cursor-pointer text-slate-600 hover:text-slate-900"
           >
-            <i class="fa-solid fa-chart-pie text-luxury-gold"></i>
-            <span>Analytics & QA</span>
+            <i class="fa-solid fa-flask-vial text-brand-teal"></i>
+            <span>Analytics &amp; QA</span>
           </button>
         </div>
+        <button
+          type="button"
+          onclick="closeMobilePanel()"
+          class="lg:hidden p-2 rounded-xl text-slate-500 hover:bg-slate-200"
+          aria-label="Close panel"
+        >
+          <i class="fa-solid fa-xmark"></i>
+        </button>
       </div>
 
-      <!-- TAB 1: My Itinerary & Bookings (Guest Folio) -->
-      <div id="tabContentFolio" class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-5">
-        <!-- Grand Total Folio Summary Card -->
-        <div class="p-4 rounded-xl bg-gradient-to-br from-luxury-navy to-luxury-teal text-white shadow-sm">
+      <!-- TAB 1: Guest Folio & Confirmed Bookings -->
+      <div id="panelFolio" class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-4">
+        <!-- Summary Header Card -->
+        <div class="p-4 rounded-2xl bg-brand-teal text-white shadow-xs">
           <div class="flex items-center justify-between">
             <div>
-              <p class="text-[11px] uppercase tracking-wider text-amber-200 font-semibold">Live Guest Folio Total</p>
-              <p id="folioGrandTotal" class="text-2xl font-serif font-bold mt-0.5">$0</p>
+              <p class="text-[11px] uppercase tracking-wider text-amber-200 font-semibold">Total Confirmed Folio</p>
+              <p id="folioTotalAmount" class="font-display font-bold text-2xl mt-0.5">₹0</p>
             </div>
-            <div class="text-right text-xs text-slate-200">
-              <p><span id="folioActiveItemsCount" class="font-bold text-white">0</span> Confirmed Items</p>
-              <p class="text-[11px] text-emerald-300 mt-0.5"><i class="fa-solid fa-shield-check"></i> Pay at Check-In / Desk</p>
+            <div class="text-right">
+              <span id="folioItemCountBadge" class="inline-block px-2.5 py-1 rounded-full bg-white/15 text-xs font-semibold">0 Items</span>
+              <p class="text-[11px] text-emerald-200 mt-1">Instant Confirmation</p>
             </div>
           </div>
+          <button
+            type="button"
+            onclick="copyFullReceipt()"
+            class="mt-3 w-full py-2 px-3 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-semibold transition flex items-center justify-center gap-1.5 cursor-pointer"
+          >
+            <i class="fa-solid fa-copy"></i> Copy / Download Summary Receipt
+          </button>
         </div>
 
-        <!-- Section A: Confirmed Room Reservations -->
+        <!-- Dynamic Confirmed Items List -->
         <div>
           <div class="flex items-center justify-between mb-2">
-            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 flex items-center gap-1.5">
-              <i class="fa-solid fa-bed text-luxury-teal"></i> Room Reservations
-            </h3>
-            <button onclick="triggerQuickPrompt('Suggest a room')" class="text-[11px] font-semibold text-luxury-teal hover:underline cursor-pointer">+ Add Room</button>
+            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500">Confirmed Bookings &amp; Tickets</h3>
+            <button type="button" onclick="sendQuick('Book a room')" class="text-xs font-semibold text-brand-teal hover:underline cursor-pointer">+ New Booking</button>
           </div>
-          <div id="folioRoomsList" class="space-y-2.5">
-            <div class="p-3 rounded-xl bg-luxury-ivory border border-dashed border-slate-300 text-xs text-slate-500 text-center">
-              No room reservations yet. Ask Aria to recommend or book a suite!
-            </div>
-          </div>
-        </div>
-
-        <!-- Section B: Confirmed Travel Plans & Transfers -->
-        <div>
-          <div class="flex items-center justify-between mb-2">
-            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 flex items-center gap-1.5">
-              <i class="fa-solid fa-route text-luxury-gold"></i> Travel Plans & Transfers
-            </h3>
-            <button onclick="triggerQuickPrompt('Plan a sightseeing trip')" class="text-[11px] font-semibold text-luxury-teal hover:underline cursor-pointer">+ Plan Trip</button>
-          </div>
-          <div id="folioTravelList" class="space-y-2.5">
-            <div class="p-3 rounded-xl bg-luxury-ivory border border-dashed border-slate-300 text-xs text-slate-500 text-center">
-              No travel itineraries confirmed yet. Explore 1–3 day sightseeing tours!
-            </div>
-          </div>
-        </div>
-
-        <!-- Section C: Amenity Reservations (Spa, Dining, Pool) -->
-        <div>
-          <div class="flex items-center justify-between mb-2">
-            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 flex items-center gap-1.5">
-              <i class="fa-solid fa-spa text-emerald-600"></i> Spa, Dining & Amenities
-            </h3>
-            <button onclick="triggerQuickPrompt('Explore amenities')" class="text-[11px] font-semibold text-luxury-teal hover:underline cursor-pointer">+ Reserve Slot</button>
-          </div>
-          <div id="folioAmenitiesList" class="space-y-2.5">
-            <div class="p-3 rounded-xl bg-luxury-ivory border border-dashed border-slate-300 text-xs text-slate-500 text-center">
-              No spa or dining slots reserved yet.
-            </div>
-          </div>
-        </div>
-
-        <!-- Section D: Front-Desk Service Tickets (Check-in, Late Checkout, Housekeeping, Escalations) -->
-        <div>
-          <div class="flex items-center justify-between mb-2">
-            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 flex items-center gap-1.5">
-              <i class="fa-solid fa-bell-concierge text-amber-600"></i> Front-Desk Service Requests
-            </h3>
-            <button onclick="triggerQuickPrompt('Front desk services')" class="text-[11px] font-semibold text-luxury-teal hover:underline cursor-pointer">+ Request</button>
-          </div>
-          <div id="folioRequestsList" class="space-y-2">
-            <div class="p-3 rounded-xl bg-luxury-ivory border border-dashed border-slate-300 text-xs text-slate-500 text-center">
-              No active housekeeping, express check-in, or bell-desk tickets.
-            </div>
+          <div id="folioListContainer" class="space-y-2.5">
+            <!-- Populated dynamically -->
           </div>
         </div>
       </div>
 
-      <!-- TAB 2: Internship Analytics & QA (Weeks 4–5 Deliverable) -->
-      <div id="tabContentAnalytics" class="hidden flex-1 overflow-y-auto p-4 sm:p-5 space-y-5">
-        <!-- Deployment Status -->
+      <!-- TAB 2: Internship QA & Analytics -->
+      <div id="panelAnalytics" class="hidden flex-1 overflow-y-auto p-4 sm:p-5 space-y-5">
         <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-between">
-          <div class="flex items-center gap-2.5">
-            <div class="w-8 h-8 rounded-lg bg-emerald-600 text-white flex items-center justify-center">
-              <i class="fa-solid fa-server text-sm"></i>
-            </div>
-            <div>
-              <p class="text-xs font-bold text-emerald-900">Production Reception AI v3.0</p>
-              <p class="text-[11px] text-emerald-700">Weeks 1–5 Full Hospitality Suite</p>
-            </div>
+          <div>
+            <p class="text-xs font-bold text-emerald-950">AuraStay Concierge v4.0</p>
+            <p class="text-[11px] text-emerald-700">Production Build • All Flows Active</p>
           </div>
-          <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-600 text-white">Live</span>
+          <span class="px-2.5 py-1 rounded-full bg-emerald-600 text-white text-[11px] font-bold">LIVE</span>
         </div>
 
-        <!-- Telemetry KPIs -->
+        <!-- 4 Core Telemetry Metrics -->
         <div>
           <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Live Session Telemetry</h3>
           <div class="grid grid-cols-2 gap-2.5">
-            <div class="p-3 rounded-xl bg-luxury-ivory border border-slate-200/80">
-              <p class="text-[11px] text-slate-500 font-medium">Total Messages</p>
-              <p id="metricTotalMessages" class="text-xl font-bold text-luxury-navy mt-0.5">1</p>
+            <div class="p-3 rounded-xl bg-brand-ivory border border-slate-200/80">
+              <p class="text-[11px] text-slate-500">Total Messages</p>
+              <p id="statTotalMsgs" class="font-display font-bold text-xl text-slate-900 mt-0.5">0</p>
             </div>
-            <div class="p-3 rounded-xl bg-luxury-ivory border border-slate-200/80">
-              <p class="text-[11px] text-slate-500 font-medium">Rooms Confirmed</p>
-              <p id="metricBookings" class="text-xl font-bold text-luxury-teal mt-0.5">0</p>
+            <div class="p-3 rounded-xl bg-brand-ivory border border-slate-200/80">
+              <p class="text-[11px] text-slate-500">Bookings Confirmed</p>
+              <p id="statConfirmedCount" class="font-display font-bold text-xl text-brand-teal mt-0.5">0</p>
             </div>
-            <div class="p-3 rounded-xl bg-luxury-ivory border border-slate-200/80">
-              <p class="text-[11px] text-slate-500 font-medium">Travel Plans Confirmed</p>
-              <p id="metricTravelPlans" class="text-xl font-bold text-luxury-gold mt-0.5">0</p>
+            <div class="p-3 rounded-xl bg-brand-ivory border border-slate-200/80">
+              <p class="text-[11px] text-slate-500">Intents Resolved</p>
+              <p id="statResolvedRate" class="font-display font-bold text-xl text-emerald-700 mt-0.5">100%</p>
             </div>
-            <div class="p-3 rounded-xl bg-luxury-ivory border border-slate-200/80">
-              <p class="text-[11px] text-slate-500 font-medium">Intents Resolved</p>
-              <p id="metricResolved" class="text-xl font-bold text-emerald-700 mt-0.5">100%</p>
-              <p id="metricResolvedSub" class="text-[10px] text-slate-400">0 / 0 matched</p>
+            <div class="p-3 rounded-xl bg-brand-ivory border border-slate-200/80">
+              <p class="text-[11px] text-slate-500">Fallback Rate</p>
+              <p id="statFallbackRate" class="font-display font-bold text-xl text-amber-600 mt-0.5">0%</p>
             </div>
-          </div>
-          <div class="mt-2.5 p-2.5 rounded-xl bg-luxury-ivory border border-slate-200/80 flex items-center justify-between text-xs">
-            <span class="text-slate-600 font-medium">Fallback Rate (Unrecognized Inputs):</span>
-            <span id="metricFallback" class="font-bold text-amber-600">0% (0)</span>
           </div>
         </div>
 
-        <!-- NLU Intent & Entity Inspector -->
-        <div class="p-3.5 rounded-xl bg-slate-900 text-slate-100 text-xs space-y-2">
-          <div class="flex items-center justify-between border-b border-slate-700 pb-1.5">
-            <span class="font-bold text-luxury-gold flex items-center gap-1.5">
-              <i class="fa-solid fa-microchip"></i> NLU Intent & Entity Inspector
-            </span>
-            <span id="inspectorConfidence" class="text-[10px] px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-mono">1.00 Conf</span>
-          </div>
+        <!-- Last Detected Intent Pill -->
+        <div class="p-3 rounded-xl bg-slate-900 text-slate-100 text-xs flex items-center justify-between">
           <div>
-            <span class="text-slate-400 text-[11px]">Detected Intent:</span>
-            <p id="inspectorIntent" class="font-mono font-bold text-emerald-400 text-xs">INIT_RECEPTION_GREETING</p>
+            <span class="text-slate-400 block text-[10px] uppercase">Last Matched Intent</span>
+            <span id="statLastIntent" class="font-mono font-semibold text-emerald-400">WELCOME_GREETING</span>
           </div>
-          <div>
-            <span class="text-slate-400 text-[11px]">Extracted Entities:</span>
-            <pre id="inspectorEntities" class="font-mono text-[11px] text-amber-200 bg-slate-800/90 p-2 rounded-lg mt-1 overflow-x-auto">{ "role": "receptionist", "status": "ready" }</pre>
-          </div>
+          <span id="statConfidence" class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-mono text-[11px]">99% Conf</span>
         </div>
 
-        <!-- 1-Click QA Test Scenarios (Week 4 Deliverable) -->
-        <div class="pt-2 border-t border-slate-200">
-          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5">1-Click QA Test Scenarios (Week 4)</h3>
-          <p class="text-[11px] text-slate-500 mb-2.5">Verify validation rules, booking workflows, and fallback handling:</p>
+        <!-- 5 Clear 1-Click Demo / QA Buttons for Reviewers -->
+        <div>
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5">1-Click Reviewer Demo Tests</h3>
+          <p class="text-[11px] text-slate-500 mb-2.5">Click any test below to verify validation and workflows instantly:</p>
           <div class="space-y-2">
             <button
-              onclick="runQATest('happy_booking')"
-              class="w-full text-left px-3 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-xs font-medium text-emerald-900 transition flex items-center justify-between cursor-pointer"
+              type="button"
+              onclick="runReviewerDemo('room_booking')"
+              class="w-full p-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-xs font-semibold text-emerald-950 flex items-center justify-between transition cursor-pointer"
             >
-              <span><i class="fa-solid fa-circle-check mr-2 text-emerald-600"></i>1. Happy Path Room Booking</span>
-              <i class="fa-solid fa-play text-[10px]"></i>
+              <span>1. Complete Room Booking &amp; Voucher</span>
+              <i class="fa-solid fa-play text-[10px] text-emerald-700"></i>
             </button>
             <button
-              onclick="runQATest('past_date')"
-              class="w-full text-left px-3 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-xs font-medium text-amber-900 transition flex items-center justify-between cursor-pointer"
+              type="button"
+              onclick="runReviewerDemo('past_date_guard')"
+              class="w-full p-2.5 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-xs font-semibold text-amber-950 flex items-center justify-between transition cursor-pointer"
             >
-              <span><i class="fa-solid fa-calendar-xmark mr-2 text-amber-600"></i>2. Past Date Validation Guard</span>
-              <i class="fa-solid fa-play text-[10px]"></i>
+              <span>2. Past Date Validation Guard</span>
+              <i class="fa-solid fa-play text-[10px] text-amber-700"></i>
             </button>
             <button
-              onclick="runQATest('capacity_overflow')"
-              class="w-full text-left px-3 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-xs font-medium text-amber-900 transition flex items-center justify-between cursor-pointer"
+              type="button"
+              onclick="runReviewerDemo('capacity_guard')"
+              class="w-full p-2.5 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-xs font-semibold text-amber-950 flex items-center justify-between transition cursor-pointer"
             >
-              <span><i class="fa-solid fa-users-slash mr-2 text-amber-600"></i>3. Room Capacity Overflow Check</span>
-              <i class="fa-solid fa-play text-[10px]"></i>
+              <span>3. Room Capacity Overflow Check</span>
+              <i class="fa-solid fa-play text-[10px] text-amber-700"></i>
             </button>
             <button
-              onclick="runQATest('travel_plan')"
-              class="w-full text-left px-3 py-2 rounded-xl bg-sky-50 hover:bg-sky-100 border border-sky-200 text-xs font-medium text-sky-900 transition flex items-center justify-between cursor-pointer"
+              type="button"
+              onclick="runReviewerDemo('travel_itinerary')"
+              class="w-full p-2.5 rounded-xl bg-sky-50 hover:bg-sky-100 border border-sky-200 text-xs font-semibold text-sky-950 flex items-center justify-between transition cursor-pointer"
             >
-              <span><i class="fa-solid fa-map-location-dot mr-2 text-sky-600"></i>4. Travel Plan & Cab Confirmation</span>
-              <i class="fa-solid fa-play text-[10px]"></i>
+              <span>4. 2-Day Sightseeing Itinerary Booking</span>
+              <i class="fa-solid fa-play text-[10px] text-sky-700"></i>
             </button>
             <button
-              onclick="runQATest('amenity_slot')"
-              class="w-full text-left px-3 py-2 rounded-xl bg-purple-50 hover:bg-purple-100 border border-purple-200 text-xs font-medium text-purple-900 transition flex items-center justify-between cursor-pointer"
+              type="button"
+              onclick="runReviewerDemo('spa_and_desk')"
+              class="w-full p-2.5 rounded-xl bg-purple-50 hover:bg-purple-100 border border-purple-200 text-xs font-semibold text-purple-950 flex items-center justify-between transition cursor-pointer"
             >
-              <span><i class="fa-solid fa-spa mr-2 text-purple-600"></i>5. Spa & Dining Slot Reservation</span>
-              <i class="fa-solid fa-play text-[10px]"></i>
-            </button>
-            <button
-              onclick="runQATest('escalation')"
-              class="w-full text-left px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-200 text-xs font-medium text-slate-800 transition flex items-center justify-between cursor-pointer"
-            >
-              <span><i class="fa-solid fa-headset mr-2 text-luxury-navy"></i>6. Late Checkout & Manager Escalation</span>
-              <i class="fa-solid fa-play text-[10px]"></i>
-            </button>
-            <button
-              onclick="resetAllState()"
-              class="w-full text-left px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-xs font-semibold text-rose-800 transition flex items-center justify-between cursor-pointer mt-2"
-            >
-              <span><i class="fa-solid fa-rotate-left mr-2 text-rose-600"></i>Reset All Telemetry & Folio</span>
-              <i class="fa-solid fa-trash-can text-[10px]"></i>
+              <span>5. Ayurveda Spa &amp; Front-Desk Ticket</span>
+              <i class="fa-solid fa-play text-[10px] text-purple-700"></i>
             </button>
           </div>
+
+          <button
+            type="button"
+            onclick="resetEntireSession()"
+            class="mt-3 w-full py-2 px-3 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-xs font-semibold text-rose-800 transition flex items-center justify-center gap-1.5 cursor-pointer"
+          >
+            <i class="fa-solid fa-trash-can"></i> Clear Folio &amp; Reset Telemetry
+          </button>
         </div>
       </div>
     </aside>
   </main>
 
-  <!-- Toast Notification Container (Replaces alert/confirm) -->
-  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+  <!-- Non-blocking Toast Banner -->
+  <div id="toastHost" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
   <script>
     /**
      * ============================================================================
-     * AURASTAY 5-STAR FRONT DESK & TRAVEL CONCIERGE ENGINE
-     * Complete Receptionist Logic, Proactive Recommendations, Validated Bookings,
-     * Travel Itineraries, Amenities Reservation, Front-Desk Operations & Telemetry
+     * AURASTAY FRONT DESK & TRAVEL CONCIERGE — CLEAN & ERROR-FREE ENGINE
      * ============================================================================
      */
 
-    // --- 1. Comprehensive 5-Star Hotel Knowledge Base ---
-    const HOTEL_KB = {
+    const CATALOG = {
       rooms: {
         deluxe: {
           id: 'deluxe',
-          name: 'Deluxe Garden Sanctuary',
-          price: 180,
-          size: '400 sq.ft',
-          bed: '1 Plush King Bed',
+          name: 'Deluxe Garden Room',
+          price: 4500,
           maxGuests: 2,
-          idealFor: ['solo', 'business', 'budget'],
-          badge: 'Smart Comfort',
-          perks: 'Private garden balcony, Ergonomic work desk, Rain shower, 1 Gbps Wi-Fi, Breakfast included',
-          upsellNote: 'Upgrade to Ocean Panorama Suite for just +$140/night for panoramic sea views & sunset cocktails.'
+          size: '400 sq.ft • King Bed',
+          perks: 'Garden balcony, Free Breakfast Buffet, 1 Gbps Wi-Fi',
+          tag: 'Best Value'
         },
         ocean: {
           id: 'ocean',
           name: 'Ocean Panorama Suite',
-          price: 320,
-          size: '650 sq.ft',
-          bed: '1 King Bed + Sunset Daybed',
+          price: 7800,
           maxGuests: 3,
-          idealFor: ['couple', 'romantic', 'honeymoon'],
-          badge: 'Most Popular',
-          perks: '180° Arabian Sea view, Deep soaking tub, Complimentary sunset mocktails, Priority Spa access',
-          upsellNote: 'Includes complimentary late check-out until 1:00 PM when booked directly with Aria!'
+          size: '650 sq.ft • King Bed + Daybed',
+          perks: '180° Sea view, Sunset mocktails, Free Breakfast Buffet',
+          tag: 'Most Popular'
         },
         executive: {
           id: 'executive',
-          name: 'Royal Family & Executive Villa',
-          price: 520,
-          size: '980 sq.ft',
-          bed: '2 King Bedrooms + Living Lounge',
+          name: 'Royal Executive Villa',
+          price: 12500,
           maxGuests: 5,
-          idealFor: ['family', 'luxury', 'group'],
-          badge: '5-Star Flagship',
-          perks: 'Private plunge pool, Complimentary Airport Chauffeur, Dedicated Butler, Executive Lounge & Breakfast',
-          upsellNote: 'Complimentary extra rollaway bed & kids dining included.'
+          size: '980 sq.ft • 2 Bedrooms + Lounge',
+          perks: 'Private plunge pool, Free Airport Pickup, Dedicated Butler',
+          tag: 'Family & VIP'
         }
       },
 
-      travelPlans: {
-        heritage: {
-          id: 'heritage',
-          code: '1-DAY',
-          title: '1-Day Heritage, Forts & Old Quarter Trail',
-          duration: '1 Full Day (9:00 AM – 6:30 PM)',
-          distance: '12–28 km circuit from AuraStay',
-          price: 75,
-          priceLabel: '$75 / Private AC Sedan + Certified Guide',
+      tours: {
+        day1: {
+          id: 'day1',
+          code: '1-DAY TOUR',
+          name: '1-Day Express Heritage & Fort Trail',
+          price: 2500,
+          duration: '9:00 AM – 6:00 PM • Private AC Sedan + Guide',
           highlights: [
-            '09:00 AM — Chauffeur pickup from AuraStay Porte-Cochère',
-            '10:00 AM — Ancient Sea Fort & Lighthouse Panorama Walk',
-            '01:00 PM — Authentic Coastal & Pure-Veg Heritage Thali Lunch',
-            '03:30 PM — Old Quarter Spice Market, Silk Weavers & Art Galleries',
-            '06:00 PM — Return transfer to AuraStay in time for Rooftop High-Tea'
+            '09:00 AM — Chauffeur pickup from AuraStay Lobby',
+            '10:15 AM — Historic Sea Fort & Lighthouse Panorama Walk',
+            '01:30 PM — Authentic Coastal & Pure-Veg Thali Lunch',
+            '04:00 PM — Old Quarter Spice & Handicraft Bazaar'
           ]
         },
-        coastal: {
-          id: 'coastal',
-          code: '2-DAY',
-          title: '2-Day Scenic Coastal, Sunset Cruise & Island Retreat',
-          duration: '2 Days / 1 Excursion Cycle',
-          distance: '15–45 km coastal corridor',
-          price: 145,
-          priceLabel: '$145 / 2-Day Private SUV + Boat Pass',
+        day2: {
+          id: 'day2',
+          code: '2-DAY ESCAPE',
+          name: '2-Day Cultural & Coastal Escape',
+          price: 4800,
+          duration: '2 Full Days • Private SUV + Sunset Boat Pass',
           highlights: [
-            'Day 1 Morning — Secret Cove Beach & Cliffside Temple Trail',
-            'Day 1 Sunset — Private Golden-Hour Yacht / Catamaran Harbor Cruise',
-            'Day 2 Morning — Coral Bay Marine Sanctuary & Snorkeling Excursion',
-            'Day 2 Afternoon — Botanical Spice Plantation Tour & Artisanal Coffee Tasting'
+            'Day 1 — Secret Cove Beach, Cliff Temple & Golden-Hour Yacht Cruise',
+            'Day 2 — Coral Bay Marine Sanctuary & Botanical Spice Plantation'
           ]
         },
-        family3day: {
-          id: 'family3day',
-          code: '3-DAY',
-          title: '3-Day Grand Royal & Family Adventure Explorer',
-          duration: '3 Curated Days (Flexible Pace)',
-          distance: 'All-Inclusive Regional Highlights',
-          price: 210,
-          priceLabel: '$210 / 3-Day Luxury MPV + All Entry Passes',
+        day3: {
+          id: 'day3',
+          code: '3-DAY GRAND',
+          name: '3-Day Complete Heritage & Nature Itinerary',
+          price: 6900,
+          duration: '3 Curated Days • Luxury MPV + All Entry Passes',
           highlights: [
-            'Day 1 — Royal Palace Museum, Wax Heritage Gallery & Musical Fountain',
-            'Day 2 — Waterfall Nature Reserve, Butterfly Garden & Wildlife Safari',
-            'Day 3 — Culinary Street-Food Walk, Pottery Workshop & Souvenir Bazaar'
-          ]
-        },
-        culinary: {
-          id: 'culinary',
-          code: 'HALF-DAY',
-          title: 'Evening Culinary & Night Market Walk',
-          duration: '4 Hours (5:00 PM – 9:00 PM)',
-          distance: '6 km from AuraStay',
-          price: 45,
-          priceLabel: '$45 / Guided Tasting Tour + Hotel Drop',
-          highlights: [
-            '05:00 PM — Depart AuraStay with Local Culinary Host',
-            '05:30 PM — Historic Chai & Saffron Bakery Tasting',
-            '07:00 PM — Curated Pure-Veg & Coastal Street Delicacies Trail',
-            '08:30 PM — Night Handicraft Bazaar & Chauffeur Return'
+            'Day 1 — Royal Palace Museum & Musical Fountain Evening',
+            'Day 2 — Waterfall Nature Reserve & Wildlife Safari',
+            'Day 3 — Culinary Street-Food Walk & Artisanal Souvenir Market'
           ]
         }
       },
@@ -571,1681 +448,1308 @@
       amenities: [
         {
           id: 'spa',
+          name: 'Ayurveda Wellness Spa',
           icon: 'fa-spa',
-          title: 'Serenity Ayurveda & Aromatherapy Spa',
-          location: '3rd Floor Wellness Sanctuary',
           hours: '9:00 AM – 9:00 PM',
-          dressCode: 'Spa robes & slippers provided',
-          price: 85,
-          priceLabel: '$85 / 60-min Signature Session',
-          desc: 'Holistic Ayurvedic Abhyanga massage, hot stone therapy, herbal steam & couples suites.'
+          location: '3rd Floor Sanctuary',
+          price: 2200,
+          priceText: '₹2,200 / 60-min session',
+          desc: 'Traditional Abhyanga massage, herbal steam & aromatherapy.'
         },
         {
           id: 'dining',
+          name: 'Rooftop Sky Lounge (Pure-Veg & Multi-Cuisine)',
           icon: 'fa-utensils',
-          title: 'Saffron & Sea Rooftop Sky Lounge',
-          location: '15th Floor Panoramic Terrace',
           hours: '7:00 AM – 11:30 PM',
-          dressCode: 'Smart Casual',
+          location: '15th Floor Terrace',
           price: 0,
-          priceLabel: 'Complimentary Table Reservation',
-          desc: 'Dedicated Pure-Veg & Jain kitchen alongside coastal specialties and live acoustic music.'
+          priceText: 'Complimentary Table Booking',
+          desc: 'Dedicated Pure-Veg/Jain kitchen + coastal specialties with sea breeze.'
         },
         {
           id: 'pool',
+          name: 'Infinity Pool & Cabanas',
           icon: 'fa-water-ladder',
-          title: 'Temperature-Controlled Infinity Pool',
-          location: '14th Floor Sky Deck',
           hours: '6:00 AM – 10:00 PM',
-          dressCode: 'Proper Swimwear Required',
+          location: '14th Floor Sky Deck',
           price: 0,
-          priceLabel: 'Complimentary Cabana Slot',
-          desc: 'Heated saltwater infinity pool overlooking the ocean with chilled towel & mocktail service.'
+          priceText: 'Complimentary Cabana Slot',
+          desc: 'Temperature-controlled infinity pool with chilled towel service.'
         },
         {
           id: 'gym',
+          name: 'High-Speed Wi-Fi & 24/7 Fitness Studio',
           icon: 'fa-dumbbell',
-          title: '24/7 Pulse Fitness & Sunrise Yoga Studio',
+          hours: 'Open 24 Hours',
           location: '3rd Floor East Wing',
-          hours: 'Open 24 Hours (Yoga at 7:30 AM)',
-          dressCode: 'Athletic attire & trainers',
           price: 0,
-          priceLabel: 'Complimentary Personal Session',
-          desc: 'Technogym equipment, Peloton bikes, and guided oceanfront sunrise Hatha yoga.'
-        },
-        {
-          id: 'business',
-          icon: 'fa-briefcase',
-          title: 'Executive Boardroom & 1 Gbps Fiber Lounge',
-          location: 'Mezzanine Level',
-          hours: '24/7 Keycard Access',
-          dressCode: 'Business Casual',
-          price: 0,
-          priceLabel: 'Complimentary 2-Hr Pod',
-          desc: 'Soundproof video-conferencing pods, printing station, and espresso bar.'
+          priceText: 'Complimentary Access',
+          desc: '1 Gbps fiber Wi-Fi across property + Technogym & sunrise yoga.'
         }
-      ],
-
-      inRoomMenu: [
-        { name: 'Paneer Tikka & Saffron Pulao Platter (Pure Veg)', price: 24 },
-        { name: 'Mediterranean Mezze & Wood-Fired Flatbread (Veg)', price: 20 },
-        { name: 'Grilled Coastal Sea Bass with Lemon Herb Risotto', price: 32 },
-        { name: 'Classic Club Sandwich & Truffle Fries', price: 18 }
       ]
     };
 
-    // --- 2. Application & Receptionist State ---
-    const state = {
-      bookings: [],        // Confirmed Room Reservations (#AUR-XXXX)
-      travelPlans: [],     // Confirmed Travel Itineraries & Transfers (#TRV-XXXX)
-      amenityBookings: [], // Confirmed Spa/Dining/Pool Slots (#AMN-XXXX)
-      serviceTickets: [],  // Express Check-in, Late Checkout, Housekeeping, Escalations (#DSK-XXXX)
-
-      // Multi-Turn Active Conversation Flows
-      activeFlow: null, // 'roomBooking' | 'travelBooking' | 'amenityBooking' | 'airportTransfer' | 'expressCheckIn' | 'roomService'
-      flowStep: null,
-      flowDraft: {},
-
-      // Telemetry & NLU Inspector State (Weeks 4–5)
-      analytics: {
+    const appState = {
+      folio: [], // Unified list of confirmed items: { id, category, title, subtitle, amount, meta }
+      flow: null, // 'room' | 'tour' | 'amenity' | 'airport' | 'checkin' | 'cancel'
+      step: null,
+      draft: {},
+      stats: {
         totalMessages: 0,
-        userQueries: 0,
-        resolvedIntents: 0,
-        fallbacks: 0,
-        lastIntent: 'INIT_RECEPTION_GREETING',
-        lastConfidence: 1.0,
-        lastEntities: { role: 'receptionist', status: 'ready' }
+        userTurns: 0,
+        resolvedTurns: 0,
+        fallbackTurns: 0,
+        lastIntent: 'WELCOME_GREETING',
+        lastConfidence: 99
       }
     };
 
-    // --- 3. DOM Elements ---
-    const chatMessagesEl = document.getElementById('chatMessages');
-    const userInputEl = document.getElementById('userInput');
-    const typingIndicatorEl = document.getElementById('typingIndicator');
-    const quickChipsBarEl = document.getElementById('quickChipsBar');
+    const chatStream = document.getElementById('chatStream');
+    const chatInput = document.getElementById('chatInput');
+    const typingBox = document.getElementById('typingBox');
+    const quickChipsStrip = document.getElementById('quickChipsStrip');
 
-    // --- 4. Initialization ---
+    // Initialize cleanly on page load
     window.addEventListener('DOMContentLoaded', () => {
-      initReceptionWelcome();
-      renderGuestFolio();
-      updateAnalyticsUI();
+      renderWelcome();
+      renderFolioPanel();
+      renderStatsPanel();
     });
 
-    function initReceptionWelcome() {
-      chatMessagesEl.innerHTML = '';
-      const welcomeHTML = `
-        <p class="mb-2">Namaste & a very warm welcome to <strong>AuraStay Luxury Resort & Spa</strong>! ✨ I am <strong>Aria</strong>, your Senior Front Desk Concierge.</p>
-        <p class="mb-2.5">Just like stepping up to our 5-star lobby reception desk, I can personally assist you with:</p>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-slate-700 mb-3">
-          <div class="p-2.5 rounded-xl bg-luxury-ivory border border-slate-200/80 flex items-start gap-2">
-            <i class="fa-solid fa-bed text-luxury-teal mt-0.5"></i>
-            <span><strong>Smart Room Advisory:</strong> Tailored suite recommendations & instant confirmed vouchers</span>
-          </div>
-          <div class="p-2.5 rounded-xl bg-luxury-ivory border border-slate-200/80 flex items-start gap-2">
-            <i class="fa-solid fa-route text-luxury-gold mt-0.5"></i>
-            <span><strong>Curated Travel Planner:</strong> 1–3 day sightseeing tours & 24/7 airport chauffeur</span>
-          </div>
-          <div class="p-2.5 rounded-xl bg-luxury-ivory border border-slate-200/80 flex items-start gap-2">
-            <i class="fa-solid fa-spa text-emerald-600 mt-0.5"></i>
-            <span><strong>Amenities & Dining:</strong> Reserve Ayurveda Spa, Infinity Pool & Pure-Veg Sky Lounge</span>
-          </div>
-          <div class="p-2.5 rounded-xl bg-luxury-ivory border border-slate-200/80 flex items-start gap-2">
-            <i class="fa-solid fa-bell-concierge text-amber-600 mt-0.5"></i>
-            <span><strong>Front-Desk Services:</strong> Express check-in, late checkout, room service & live manager</span>
-          </div>
-        </div>
-        <p class="text-xs text-slate-500">Are you planning a romantic getaway, family vacation, or business stay? Tell me what you need or pick an option below!</p>
-      `;
-
-      const defaultChips = [
-        { label: '🛎️ Suggest & Book a Room', prompt: 'Suggest a room for my stay' },
-        { label: '🗺️ Plan Sightseeing Trip', prompt: 'Plan a sightseeing trip' },
-        { label: '✨ Spa, Pool & Dining', prompt: 'Explore amenities' },
-        { label: '🏨 Front Desk Services', prompt: 'Front desk services' },
-        { label: '✈️ Airport Transfer', prompt: 'Book airport transfer' }
-      ];
-
-      appendBotMessage(welcomeHTML, defaultChips);
-      setContextualChips(defaultChips);
+    function formatINR(num) {
+      return '₹' + Number(num || 0).toLocaleString('en-IN');
     }
 
-    // --- 5. Messaging, Toast & Chip Helpers ---
-    function getCurrentTime() {
-      return new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    function escapeHTML(str) {
+      const el = document.createElement('div');
+      el.textContent = str;
+      return el.innerHTML;
     }
 
-    function getFutureDateISO(daysAhead) {
+    function getISOOffset(daysAhead) {
       const d = new Date();
       d.setDate(d.getDate() + daysAhead);
       return d.toISOString().split('T')[0];
     }
 
-    function escapeHTML(str) {
+    function getDisplayDateOffset(daysAhead) {
+      const d = new Date();
+      d.setDate(d.getDate() + daysAhead);
+      return d.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+    }
+
+    function parseFlexibleDate(raw) {
+      const clean = raw.trim();
+      const lower = clean.toLowerCase();
+      if (lower.startsWith('today')) return getISOOffset(0);
+      if (lower.startsWith('tomorrow')) return getISOOffset(1);
+      if (lower.includes('weekend')) return getISOOffset(3);
+
+      // Match YYYY-MM-DD
+      if (/^\d{4}-\d{2}-\d{2}$/.test(clean)) {
+        const dt = new Date(clean + 'T00:00:00');
+        return isNaN(dt.getTime()) ? null : clean;
+      }
+
+      // Match natural dates like "15 Dec", "15 Dec 2026", "Dec 15"
+      const currentYear = new Date().getFullYear();
+      const attempt = new Date(`${clean} ${/\b20\d{2}\b/.test(clean) ? '' : currentYear}`);
+      if (!isNaN(attempt.getTime()) && /[a-zA-Z]{3,}/.test(clean)) {
+        const yyyy = attempt.getFullYear();
+        const mm = String(attempt.getMonth() + 1).padStart(2, '0');
+        const dd = String(attempt.getDate()).padStart(2, '0');
+        return `${yyyy}-${mm}-${dd}`;
+      }
+      return null;
+    }
+
+    function notifyToast(text, tone = 'teal') {
+      const host = document.getElementById('toastHost');
       const div = document.createElement('div');
-      div.textContent = str;
-      return div.innerHTML;
-    }
-
-    function scrollToBottom() {
-      chatMessagesEl.scrollTo({ top: chatMessagesEl.scrollHeight, behavior: 'smooth' });
-    }
-
-    function showToast(message, type = 'info') {
-      const container = document.getElementById('toastContainer');
-      const toast = document.createElement('div');
-      const styles = {
-        info: 'bg-luxury-navy text-white border-luxury-gold/50',
+      const colors = {
+        teal: 'bg-brand-teal text-white border-brand-gold',
         success: 'bg-emerald-700 text-white border-emerald-400',
-        warning: 'bg-amber-600 text-white border-amber-300'
+        warn: 'bg-amber-600 text-white border-amber-300'
       };
-      toast.className = `pointer-events-auto px-4 py-3 rounded-xl shadow-xl border text-xs font-medium flex items-center gap-2.5 msg-animate ${styles[type] || styles.info}`;
-      toast.innerHTML = `<i class="fa-solid fa-bell-concierge text-luxury-gold"></i><span>${message}</span>`;
-      container.appendChild(toast);
+      div.className = `pointer-events-auto px-4 py-2.5 rounded-xl shadow-lg border text-xs font-semibold flex items-center gap-2 msg-enter ${colors[tone] || colors.teal}`;
+      div.innerHTML = `<i class="fa-solid fa-bell-concierge text-brand-gold"></i><span>${escapeHTML(text)}</span>`;
+      host.appendChild(div);
       setTimeout(() => {
-        toast.style.opacity = '0';
-        toast.style.transition = 'opacity 0.3s ease';
-        setTimeout(() => toast.remove(), 300);
-      }, 3400);
+        div.style.opacity = '0';
+        div.style.transition = 'opacity 0.25s';
+        setTimeout(() => div.remove(), 250);
+      }, 3000);
     }
 
-    function setContextualChips(chips) {
-      if (!chips || chips.length === 0) return;
-      quickChipsBarEl.innerHTML = `
-        <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 shrink-0 mr-1">Reception Suggestions:</span>
-        ${chips.map(c => `
-          <button
-            type="button"
-            onclick="triggerQuickPrompt('${c.prompt.replace(/'/g, "\\'")}')"
-            class="shrink-0 text-xs font-medium px-3 py-1.5 rounded-full bg-luxury-ivory hover:bg-luxury-goldSoft text-luxury-navy border border-slate-200 hover:border-luxury-gold transition cursor-pointer"
-          >
-            ${c.label}
-          </button>
-        `).join('')}
-      `;
+    function renderWelcome() {
+      chatStream.innerHTML = '';
+      const chips = [
+        { label: '🛏️ Book a Room', cmd: 'Book a room' },
+        { label: '🗺️ Plan a 2-Day Trip', cmd: 'Plan a 2 day trip' },
+        { label: '💆 Book Spa & Dining', cmd: 'Explore amenities' },
+        { label: '✈️ Airport Pickup', cmd: 'Book airport pickup' },
+        { label: '🔑 Express Check-In', cmd: 'Express check-in' }
+      ];
+
+      addBotMessage(
+        `<p class="font-display font-bold text-base text-brand-teal mb-1">Namaste &amp; Welcome to AuraStay Luxury Resort! ✨</p>
+         <p class="text-slate-600 mb-3">I am <strong>Aria</strong>, your 24/7 Virtual Hotel Receptionist &amp; Travel Concierge. How may I make your stay effortless today?</p>
+         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+           <div class="p-2.5 rounded-xl bg-brand-ivory border border-slate-200/80">
+             <strong class="text-brand-teal block"><i class="fa-solid fa-bed mr-1"></i> Rooms &amp; Suites</strong>
+             <span class="text-slate-500">Compare suites, check rates &amp; get instant vouchers</span>
+           </div>
+           <div class="p-2.5 rounded-xl bg-brand-ivory border border-slate-200/80">
+             <strong class="text-brand-teal block"><i class="fa-solid fa-route mr-1"></i> Sightseeing &amp; Transfers</strong>
+             <span class="text-slate-500">1–3 day local itineraries &amp; airport chauffeur</span>
+           </div>
+           <div class="p-2.5 rounded-xl bg-brand-ivory border border-slate-200/80">
+             <strong class="text-brand-teal block"><i class="fa-solid fa-spa mr-1"></i> Spa, Pool &amp; Dining</strong>
+             <span class="text-slate-500">Reserve wellness sessions &amp; rooftop tables</span>
+           </div>
+           <div class="p-2.5 rounded-xl bg-brand-ivory border border-slate-200/80">
+             <strong class="text-brand-teal block"><i class="fa-solid fa-bell-concierge mr-1"></i> Front-Desk Care</strong>
+             <span class="text-slate-500">Express check-in, late checkout &amp; room service</span>
+           </div>
+         </div>`,
+        chips
+      );
     }
 
-    function appendUserMessage(text) {
-      const wrapper = document.createElement('div');
-      wrapper.className = 'flex justify-end msg-animate';
-      wrapper.innerHTML = `
-        <div class="max-w-[82%] sm:max-w-[72%]">
-          <div class="bg-luxury-navy text-white px-4 py-3 rounded-2xl rounded-br-sm shadow-sm text-sm leading-relaxed">
+    function updateQuickStrip(chips) {
+      if (!chips || !chips.length) return;
+      quickChipsStrip.innerHTML = chips.map(c => `
+        <button
+          type="button"
+          onclick="sendQuick('${c.cmd.replace(/'/g, "\\'")}')"
+          class="shrink-0 text-xs font-semibold px-3 py-1.5 rounded-full bg-brand-ivory hover:bg-brand-tealLight text-brand-teal border border-slate-200 hover:border-brand-teal/40 transition cursor-pointer"
+        >
+          ${c.label}
+        </button>
+      `).join('');
+    }
+
+    function addUserMessage(text) {
+      const row = document.createElement('div');
+      row.className = 'flex justify-end msg-enter';
+      row.innerHTML = `
+        <div class="max-w-[82%] sm:max-w-[70%]">
+          <div class="bg-brand-teal text-white px-4 py-2.5 rounded-2xl rounded-br-sm text-sm leading-relaxed shadow-xs">
             ${escapeHTML(text)}
           </div>
-          <p class="text-[10px] text-slate-400 text-right mt-1 mr-1">Guest • ${getCurrentTime()}</p>
         </div>
       `;
-      chatMessagesEl.appendChild(wrapper);
-      state.analytics.totalMessages++;
-      updateAnalyticsUI();
-      scrollToBottom();
+      chatStream.appendChild(row);
+      appState.stats.totalMessages++;
+      renderStatsPanel();
+      chatStream.scrollTo({ top: chatStream.scrollHeight, behavior: 'smooth' });
     }
 
-    function appendBotMessage(htmlContent, inlineChips = []) {
-      const wrapper = document.createElement('div');
-      wrapper.className = 'flex items-start gap-2.5 msg-animate';
+    function addBotMessage(html, chips = []) {
+      const row = document.createElement('div');
+      row.className = 'flex items-start gap-2.5 msg-enter';
 
-      let inlineChipsHTML = '';
-      if (inlineChips && inlineChips.length > 0) {
-        setContextualChips(inlineChips);
-        inlineChipsHTML = `
+      let chipButtons = '';
+      if (chips && chips.length) {
+        updateQuickStrip(chips);
+        chipButtons = `
           <div class="flex flex-wrap gap-1.5 mt-3 pt-2.5 border-t border-slate-100">
-            ${inlineChips.map(chip => `
+            ${chips.map(c => `
               <button
                 type="button"
-                onclick="triggerQuickPrompt('${chip.prompt.replace(/'/g, "\\'")}')"
-                class="text-xs font-medium px-3 py-1.5 rounded-full bg-luxury-ivory hover:bg-luxury-goldSoft text-luxury-navy border border-slate-200 hover:border-luxury-gold transition cursor-pointer"
+                onclick="sendQuick('${c.cmd.replace(/'/g, "\\'")}')"
+                class="text-xs font-semibold px-3 py-1.5 rounded-full bg-brand-ivory hover:bg-brand-goldLight text-brand-teal border border-slate-200 hover:border-brand-gold transition cursor-pointer"
               >
-                ${chip.label}
+                ${c.label}
               </button>
             `).join('')}
           </div>
         `;
       }
 
-      wrapper.innerHTML = `
-        <div class="w-8 h-8 rounded-full bg-luxury-navy text-luxury-gold flex items-center justify-center font-serif font-bold text-xs shrink-0 mt-1 shadow-sm ring-1 ring-luxury-gold/40">
+      row.innerHTML = `
+        <div class="w-8 h-8 rounded-full bg-brand-teal text-white font-display font-bold text-xs flex items-center justify-center shrink-0 mt-1 shadow-xs">
           A
         </div>
-        <div class="max-w-[90%] sm:max-w-[82%]">
-          <div class="bg-white border border-slate-200/90 text-slate-800 px-4 py-3.5 rounded-2xl rounded-tl-sm shadow-sm text-sm leading-relaxed">
-            ${htmlContent}
-            ${inlineChipsHTML}
+        <div class="max-w-[92%] sm:max-w-[84%]">
+          <div class="bg-white border border-slate-200/90 text-slate-800 px-4 py-3.5 rounded-2xl rounded-tl-sm text-sm leading-relaxed shadow-xs">
+            ${html}
+            ${chipButtons}
           </div>
-          <p class="text-[10px] text-slate-400 mt-1 ml-1">Aria (Front Desk) • ${getCurrentTime()}</p>
         </div>
       `;
-      chatMessagesEl.appendChild(wrapper);
-      state.analytics.totalMessages++;
-      updateAnalyticsUI();
-      scrollToBottom();
+      chatStream.appendChild(row);
+      appState.stats.totalMessages++;
+      renderStatsPanel();
+      chatStream.scrollTo({ top: chatStream.scrollHeight, behavior: 'smooth' });
     }
 
-    function copyVoucherToClipboard(text) {
-      const tempInput = document.createElement('textarea');
-      tempInput.value = text;
-      document.body.appendChild(tempInput);
-      tempInput.select();
-      try {
-        document.execCommand('copy');
-        showToast('Confirmation Voucher copied to clipboard!', 'success');
-      } catch (e) {
-        showToast('Could not copy automatically—please select text.', 'warning');
-      }
-      document.body.removeChild(tempInput);
+    function handleFormSubmit(e) {
+      e.preventDefault();
+      const val = chatInput.value.trim();
+      if (!val) return;
+      chatInput.value = '';
+      processInput(val);
     }
 
-    // --- 6. Input Submission & Natural Receptionist Pacing ---
-    function handleUserSubmit(event) {
-      event.preventDefault();
-      const raw = userInputEl.value.trim();
-      if (!raw) return;
-      userInputEl.value = '';
-      processUserMessage(raw);
+    function sendQuick(text) {
+      chatInput.value = '';
+      processInput(text);
     }
 
-    function triggerQuickPrompt(text) {
-      userInputEl.value = '';
-      processUserMessage(text);
-    }
-
-    function processUserMessage(text) {
-      appendUserMessage(text);
-      state.analytics.userQueries++;
-
-      typingIndicatorEl.classList.remove('hidden');
-      scrollToBottom();
+    function processInput(text) {
+      addUserMessage(text);
+      appState.stats.userTurns++;
+      typingBox.classList.remove('hidden');
+      chatStream.scrollTo({ top: chatStream.scrollHeight, behavior: 'smooth' });
 
       setTimeout(() => {
-        typingIndicatorEl.classList.add('hidden');
-        routeReceptionDialogue(text);
-      }, 420);
+        typingBox.classList.add('hidden');
+        routeMessage(text);
+      }, 320);
     }
 
-    // --- 7. NLU Entity Extractor & Intent Router ---
-    function extractEntities(text) {
+    function logIntent(intentName, confidence, isResolved) {
+      if (isResolved) appState.stats.resolvedTurns++;
+      else appState.stats.fallbackTurns++;
+      appState.stats.lastIntent = intentName;
+      appState.stats.lastConfidence = confidence;
+      renderStatsPanel();
+    }
+
+    // ============================================================================
+    // MAIN ROUTER & NATURAL LANGUAGE UNDERSTANDING
+    // ============================================================================
+    function routeMessage(raw) {
+      const text = raw.trim();
       const lower = text.toLowerCase();
-      const entities = {};
 
-      // Guest count
-      const guestMatch = lower.match(/(\d+)\s*(adult|adults|guest|guests|people|person|pax)/);
-      if (guestMatch) entities.guests = parseInt(guestMatch[1], 10);
-
-      // Nights / Days
-      const nightMatch = lower.match(/(\d+)\s*(night|nights)/);
-      if (nightMatch) entities.nights = parseInt(nightMatch[1], 10);
-
-      const dayMatch = lower.match(/(\d+)\s*(day|days)/);
-      if (dayMatch) entities.days = parseInt(dayMatch[1], 10);
-
-      // Trip profile
-      if (/(couple|romantic|honeymoon|anniversary)/i.test(lower)) entities.tripType = 'couple';
-      else if (/(family|kids|children|parents|group)/i.test(lower)) entities.tripType = 'family';
-      else if (/(solo|business|work|conference|budget)/i.test(lower)) entities.tripType = 'solo';
-
-      // Room category
-      if (lower.includes('deluxe')) entities.roomCategory = 'deluxe';
-      else if (lower.includes('ocean')) entities.roomCategory = 'ocean';
-      else if (lower.includes('executive') || lower.includes('royal') || lower.includes('villa')) entities.roomCategory = 'executive';
-
-      // Time extraction (e.g., 5pm, 6:00 PM)
-      const timeMatch = text.match(/(\d{1,2}(?::\d{2})?\s*(?:am|pm))/i);
-      if (timeMatch) entities.preferredTime = timeMatch[1].toUpperCase();
-
-      // Booking ID extraction (#AUR-XXXX, #TRV-XXXX, #AMN-XXXX)
-      const idMatch = text.match(/#?(AUR|TRV|AMN|DSK)-\d{4}/i);
-      if (idMatch) entities.referenceId = idMatch[0].toUpperCase().replace(/^#/, '');
-
-      return entities;
-    }
-
-    function recordTelemetry(intent, confidence, resolved, entities = {}) {
-      if (resolved) state.analytics.resolvedIntents++;
-      else state.analytics.fallbacks++;
-
-      state.analytics.lastIntent = intent;
-      state.analytics.lastConfidence = confidence;
-      state.analytics.lastEntities = entities;
-      updateAnalyticsUI();
-    }
-
-    function routeReceptionDialogue(input) {
-      const clean = input.trim();
-      const lower = clean.toLowerCase();
-      const entities = extractEntities(clean);
-
-      // Global Escape / Cancel from any multi-turn form
-      if (state.activeFlow && /^(cancel|stop|exit|nevermind|never mind|back)$/i.test(lower)) {
-        state.activeFlow = null;
-        state.flowStep = null;
-        state.flowDraft = {};
-        recordTelemetry('FLOW_CANCELLED', 0.99, true, entities);
-        appendBotMessage(
-          `Certainly! I've closed that form for you. How else may our reception desk assist you today?`,
+      // Universal Cancel / Back out of any guided step
+      if (appState.flow && /^(cancel|stop|exit|nevermind|back|reset)$/i.test(lower)) {
+        appState.flow = null;
+        appState.step = null;
+        appState.draft = {};
+        logIntent('FLOW_CANCELLED', 99, true);
+        addBotMessage(
+          `No problem at all! I have closed that booking step. How else may I assist you today?`,
           [
-            { label: '🛎️ Suggest a Room', prompt: 'Suggest a room' },
-            { label: '🗺️ Plan Sightseeing', prompt: 'Plan a sightseeing trip' },
-            { label: '✨ Amenities', prompt: 'Explore amenities' }
+            { label: '🛏️ Book a Room', cmd: 'Book a room' },
+            { label: '🗺️ Plan Sightseeing Trip', cmd: 'Plan a 2 day trip' },
+            { label: '💆 Book Spa & Dining', cmd: 'Explore amenities' }
           ]
         );
         return;
       }
 
-      // Route to Active Multi-Step Workflows
-      if (state.activeFlow === 'roomBooking') return handleRoomBookingStep(clean, entities);
-      if (state.activeFlow === 'travelBooking') return handleTravelBookingStep(clean, entities);
-      if (state.activeFlow === 'amenityBooking') return handleAmenityBookingStep(clean, entities);
-      if (state.activeFlow === 'airportTransfer') return handleAirportTransferStep(clean);
-      if (state.activeFlow === 'expressCheckIn') return handleExpressCheckInStep(clean, entities);
-      if (state.activeFlow === 'roomService') return handleRoomServiceStep(clean);
-
-      // --- Top-Level Intent Classification ---
+      // Active Multi-Turn Flows
+      if (appState.flow === 'room') return handleRoomFlow(text);
+      if (appState.flow === 'tour') return handleTourFlow(text);
+      if (appState.flow === 'amenity') return handleAmenityFlow(text);
+      if (appState.flow === 'airport') return handleAirportFlow(text);
+      if (appState.flow === 'checkin') return handleCheckInFlow(text);
+      if (appState.flow === 'cancel') return handleCancelFlow(text);
 
       // 1. Greeting
-      if (/^(hi|hello|hey|namaste|good morning|good afternoon|good evening|greetings)\b/i.test(lower)) {
-        recordTelemetry('RECEPTION_GREETING', 0.99, true, entities);
-        appendBotMessage(
-          `Namaste & welcome to <strong>AuraStay</strong>! 😊 I am right here at the front desk. Whether you need a personalized room recommendation, a sightseeing itinerary, a spa reservation, or room service—just let me know!`,
+      if (/^(hi|hello|hey|namaste|good morning|good afternoon|good evening)\b/i.test(lower)) {
+        logIntent('GREETING', 99, true);
+        addBotMessage(
+          `Namaste! 😊 Welcome to <strong>AuraStay</strong>. Whether you'd like to book a luxury suite, plan a sightseeing tour, reserve a spa slot, or request front-desk assistance, I am right here to help!`,
           [
-            { label: '🛏️ Suggest a Room', prompt: 'Suggest a room' },
-            { label: '🗺️ 1–3 Day Travel Plans', prompt: 'Plan a sightseeing trip' },
-            { label: '✨ Reserve Spa / Dining', prompt: 'Explore amenities' },
-            { label: '🛎️ Front Desk Services', prompt: 'Front desk services' }
+            { label: '🛏️ Book a Room', cmd: 'Book a room' },
+            { label: '🗺️ Plan a 2-Day Trip', cmd: 'Plan a 2 day trip' },
+            { label: '💆 Spa & Rooftop Dining', cmd: 'Explore amenities' },
+            { label: '🛎️ Front-Desk Services', cmd: 'Front desk services' }
           ]
         );
         return;
       }
 
-      // 2. View / Cancel / Manage Folio & Reservations
-      if (/(my booking|view booking|my folio|my itinerary|cancel booking|cancel reservation|manage booking)/i.test(lower)) {
-        recordTelemetry('MANAGE_GUEST_FOLIO', 0.97, true, entities);
-        renderFolioInChat();
+      // 2. Room Booking & Natural Language Shortcuts (e.g., "book deluxe room for 2 guests tomorrow")
+      if (/(book|reserve|room|suite|villa|stay|deluxe|ocean|executive|rate|tariff|price)/i.test(lower) && !/(spa|massage|table|dinner|cab|airport|tour|trip)/i.test(lower)) {
+        logIntent('ROOM_BOOKING_INIT', 98, true);
+        startRoomBooking(lower);
         return;
       }
 
-      // 3. Express Digital Check-In
-      if (/(express check-in|express checkin|check in|check-in|digital key)/i.test(lower) && !/(policy|policies|timing|time)/i.test(lower)) {
-        recordTelemetry('EXPRESS_CHECK_IN', 0.96, true, entities);
-        startExpressCheckIn(entities);
+      // 3. Travel & Sightseeing Concierge (1-Day, 2-Day, 3-Day)
+      if (/(trip|tour|travel|itinerary|sightseeing|visit|places|excursion|1 day|2 day|3 day|1-day|2-day|3-day)/i.test(lower)) {
+        logIntent('TRAVEL_PLANNER', 97, true);
+        showTravelPlanner(lower);
         return;
       }
 
-      // 4. Late Check-Out / Early Check-In Request
-      if (/(late check-out|late checkout|early check-in|early checkin|extend stay)/i.test(lower)) {
-        recordTelemetry('LATE_CHECKOUT_REQUEST', 0.96, true, entities);
+      // 4. Airport / Station Chauffeur Transfer
+      if (/(airport|station|pickup|drop|cab|taxi|chauffeur|transfer)/i.test(lower)) {
+        logIntent('AIRPORT_TRANSFER', 96, true);
+        startAirportTransfer();
+        return;
+      }
+
+      // 5. Amenities, Spa, Dining, Pool, Wi-Fi
+      if (/(amenit|spa|massage|dining|dinner|restaurant|rooftop|pool|cabana|gym|wifi|wi-fi)/i.test(lower)) {
+        logIntent('AMENITIES_AND_WELLNESS', 97, true);
+        handleAmenitiesRequest(lower);
+        return;
+      }
+
+      // 6. Express Check-In
+      if (/(check in|check-in|express check)/i.test(lower) && !/(policy|time|hour)/i.test(lower)) {
+        logIntent('EXPRESS_CHECK_IN', 96, true);
+        startExpressCheckIn(text);
+        return;
+      }
+
+      // 7. Late Check-Out
+      if (/(check out|check-out|late checkout|extend stay)/i.test(lower)) {
+        logIntent('LATE_CHECK_OUT', 96, true);
         createFrontDeskTicket(
-          'Late Check-Out / Priority Timing',
-          'Approved complimentary until 1:30 PM (Subject to suite turnover; Reception Desk notified).'
+          'Late Check-Out Approved (1:30 PM)',
+          'Complimentary check-out extension until 1:30 PM registered for your suite.'
         );
         return;
       }
 
-      // 5. Luggage Storage / Bell Desk Request
-      if (/(luggage|baggage|bell desk|bellboy|store bags|cloakroom)/i.test(lower)) {
-        recordTelemetry('BELL_DESK_LUGGAGE', 0.95, true, entities);
+      // 8. Bell Desk Luggage Storage
+      if (/(luggage|baggage|bell desk|cloakroom|store bag)/i.test(lower)) {
+        logIntent('LUGGAGE_STORAGE', 95, true);
         createFrontDeskTicket(
-          'Bell Desk & Secure Luggage Storage',
-          'Bell Captain dispatched to lobby. Complimentary tagged storage arranged at Concierge Vault.'
+          'Bell-Desk Luggage Storage',
+          'Bell Captain notified. Complimentary secure luggage tagging ready at Lobby Desk.'
         );
         return;
       }
 
-      // 6. In-Room Dining / Vegetarian Food / Housekeeping
-      if (/(room service|order food|vegetarian|veg dinner|veg meal|hungry|towel|housekeeping|clean room|ac issue|maintenance|extra bed)/i.test(lower)) {
-        recordTelemetry('IN_ROOM_DINING_HOUSEKEEPING', 0.95, true, entities);
-        startRoomServiceOrHousekeeping(lower);
+      // 9. Housekeeping & In-Room Dining
+      if (/(room service|order food|veg meal|dinner order|towel|housekeeping|clean room)/i.test(lower)) {
+        logIntent('ROOM_SERVICE_HOUSEKEEPING', 95, true);
+        if (/(towel|clean|housekeeping)/i.test(lower)) {
+          createFrontDeskTicket(
+            'Priority Housekeeping Request',
+            'Fresh towels & suite refresh dispatched (Estimated arrival: 10 mins).'
+          );
+        } else {
+          createFrontDeskTicket(
+            'In-Room Dining Order (Pure-Veg Platter)',
+            'Chef preparing Saffron Paneer Tikka & Dal Makhani platter (ETA: 25 mins).'
+          );
+        }
         return;
       }
 
-      // 7. Talk to Human Front Desk Manager (Escalation)
-      if (/(manager|human|agent|supervisor|escalate|complaint|live desk)/i.test(lower)) {
-        recordTelemetry('HUMAN_MANAGER_ESCALATION', 0.98, true, entities);
-        escalateToManager();
+      // 10. Cancel or Lookup Booking
+      if (/(cancel booking|cancel reservation|my booking|my folio|lookup)/i.test(lower)) {
+        if (lower.includes('cancel')) {
+          logIntent('CANCEL_BOOKING_FLOW', 95, true);
+          startCancellationFlow(text);
+        } else {
+          logIntent('VIEW_FOLIO', 97, true);
+          openRightPanel('folio');
+          addBotMessage(
+            `I have opened your live <strong>Guest Folio</strong> panel showing all confirmed reservations and itemized charges. Would you like to add anything else?`,
+            [
+              { label: '🛏️ Book Another Room', cmd: 'Book a room' },
+              { label: '🗺️ Add Sightseeing Tour', cmd: 'Plan a 2 day trip' }
+            ]
+          );
+        }
         return;
       }
 
-      // 8. Front Desk Services Overview Menu
-      if (/(front desk|reception service|guest service|concierge service)/i.test(lower)) {
-        recordTelemetry('FRONT_DESK_MENU', 0.96, true, entities);
-        renderFrontDeskServicesCard();
-        return;
-      }
-
-      // 9. Travel Planner & Sightseeing Itineraries (1-Day, 2-Day, 3-Day)
-      if (/(travel plan|itinerary|sightseeing|tour|trip|excursion|visit|places to see|things to do)/i.test(lower)) {
-        recordTelemetry('TRAVEL_ITINERARY_ADVISORY', 0.97, true, entities);
-        renderTravelPlanner(entities);
-        return;
-      }
-
-      // 10. Airport / Railway Chauffeur Transfer
-      if (/(airport|railway|station|shuttle|cab|taxi|pickup|drop|chauffeur|transfer)/i.test(lower)) {
-        recordTelemetry('AIRPORT_TRANSFER_BOOKING', 0.96, true, entities);
-        startAirportTransferFlow();
-        return;
-      }
-
-      // 11. Interactive Amenities & Wellness Slot Reservations (Spa, Pool, Dining, Gym)
-      if (/(amenit|spa|massage|pool|dining|restaurant|sky lounge|rooftop|gym|fitness|yoga|wifi|wi-fi|business center)/i.test(lower)) {
-        recordTelemetry('AMENITIES_CATALOG_AND_BOOKING', 0.96, true, entities);
-        handleAmenitiesIntent(lower, entities);
-        return;
-      }
-
-      // 12. Proactive Room Recommendations & Room Booking
-      if (/(suggest|recommend|book|reserve|room|suite|villa|stay|rate|price|deluxe|ocean|executive|couple|family|solo|business)/i.test(lower)) {
-        recordTelemetry('PROACTIVE_ROOM_ADVISORY', 0.98, true, entities);
-        presentRoomRecommendations(entities);
-        return;
-      }
-
-      // 13. Hotel Policies (Check-in times, Cancellation, Pets, ID)
-      if (/(policy|policies|timing|hours|cancellation|refund|pet|id proof|passport)/i.test(lower)) {
-        recordTelemetry('HOTEL_POLICIES_INFO', 0.95, true, entities);
-        renderHotelPolicies();
-        return;
-      }
-
-      // 14. Gratitude / Farewell
-      if (/(thank|thanks|wonderful|perfect|helpful|bye|goodbye)/i.test(lower)) {
-        recordTelemetry('WARM_CLOSING', 0.98, true, entities);
-        appendBotMessage(
-          `It is an absolute pleasure serving you at <strong>AuraStay</strong>! 🌟 Our reception desk is staffed 24/7 should you need anything at all. Have a wonderful day!`,
-          [
-            { label: '📋 View My Folio', prompt: 'View my folio' },
-            { label: '🗺️ Sightseeing Guide', prompt: 'Plan a sightseeing trip' }
-          ]
+      // 11. Human Duty Manager Escalation
+      if (/(manager|human|agent|duty manager|escalate|help desk)/i.test(lower)) {
+        logIntent('HUMAN_MANAGER_ESCALATION', 98, true);
+        createFrontDeskTicket(
+          'Duty Manager Personal Callback',
+          'Duty Manager Vikramaditya Rao alerted with your session summary (Lobby Desk / Ext #100).'
         );
         return;
       }
 
-      // 15. Graceful Fallback & Recovery (Week 4 QA Requirement)
-      recordTelemetry('FALLBACK_CLARIFICATION', 0.34, false, entities);
-      appendBotMessage(
-        `I want to ensure I assist you promptly at our reception desk, though I didn't quite catch that exact request. 🙏<br/><br/>
-        Could you please select one of our front-desk services below or rephrase what you're looking for?`,
+      // 12. Front-Desk Services Menu & Hotel Policies
+      if (/(front desk|reception|service|policy|policies|timing)/i.test(lower)) {
+        logIntent('FRONT_DESK_DIRECTORY', 96, true);
+        showFrontDeskDirectory();
+        return;
+      }
+
+      // 13. Polite, Helpful Fallback Handling (Zero Dead-Ends)
+      logIntent('FALLBACK_CLARIFICATION', 40, false);
+      addBotMessage(
+        `I want to make sure I assist you accurately! 🙏 I didn't quite catch that request, so here are the main things I can take care of for you right away:`,
         [
-          { label: '🛏️ Suggest & Book a Room', prompt: 'Suggest a room' },
-          { label: '🗺️ Plan Sightseeing Trip', prompt: 'Plan a sightseeing trip' },
-          { label: '✨ Spa, Dining & Amenities', prompt: 'Explore amenities' },
-          { label: '🛎️ Front Desk Services', prompt: 'Front desk services' }
+          { label: '🛏️ Book a Room', cmd: 'Book a room' },
+          { label: '🗺️ Plan a 2-Day Trip', cmd: 'Plan a 2 day trip' },
+          { label: '💆 Book Spa & Dining', cmd: 'Explore amenities' },
+          { label: '🛎️ Front-Desk Services', cmd: 'Front desk services' }
         ]
       );
     }
 
     // ============================================================================
-    // MODULE A: PROACTIVE ROOM ADVISORY & MULTI-STEP VALIDATED ROOM RESERVATION
+    // FLOW 1: CRYSTAL-CLEAR 6-STEP ROOM BOOKING WITH VALIDATION
     // ============================================================================
-    function presentRoomRecommendations(entities = {}) {
-      // If user explicitly picked a room category right away, jump into booking flow
-      if (entities.roomCategory) {
-        initiateRoomBooking(entities.roomCategory, entities);
+    function startRoomBooking(lowerText = '') {
+      // Check if user already specified a room in natural language
+      let detectedRoom = null;
+      if (lowerText.includes('deluxe')) detectedRoom = CATALOG.rooms.deluxe;
+      else if (lowerText.includes('ocean')) detectedRoom = CATALOG.rooms.ocean;
+      else if (lowerText.includes('royal') || lowerText.includes('executive') || lowerText.includes('villa')) detectedRoom = CATALOG.rooms.executive;
+
+      // Also extract optional prefilled guests/date from natural sentence
+      const guestMatch = lowerText.match(/(\d+)\s*(guest|guests|adult|adults|people|person)/);
+      const prefillGuests = guestMatch ? parseInt(guestMatch[1], 10) : null;
+      const prefillDate = parseFlexibleDate(lowerText);
+
+      if (detectedRoom) {
+        selectRoomCategory(detectedRoom.id, { prefillGuests, prefillDate });
         return;
       }
 
-      let advisorLead = `I would be delighted to help you find the ideal sanctuary at <strong>AuraStay</strong>! `;
-      let highlightedId = 'ocean';
-
-      if (entities.tripType === 'couple') {
-        advisorLead += `For a <strong>romantic couple's getaway</strong>, I warmly recommend our <strong>Ocean Panorama Suite</strong> with 180° sea views and complimentary sunset mocktails:`;
-        highlightedId = 'ocean';
-      } else if (entities.tripType === 'family' || (entities.guests && entities.guests >= 3)) {
-        advisorLead += `For a <strong>family or group stay${entities.guests ? ` (${entities.guests} guests)` : ''}</strong>, our spacious 2-bedroom <strong>Royal Family & Executive Villa</strong> offers a private plunge pool and complimentary airport chauffeur:`;
-        highlightedId = 'executive';
-      } else if (entities.tripType === 'solo') {
-        advisorLead += `For a <strong>solo or business trip</strong>, our <strong>Deluxe Garden Sanctuary</strong> pairs an ergonomic workspace and 1 Gbps fiber Wi-Fi with great value:`;
-        highlightedId = 'deluxe';
-      } else {
-        advisorLead += `Here are our three signature room categories, each including daily gourmet breakfast and complimentary Wi-Fi:`;
-      }
-
-      const cardsHTML = `
-        <p class="mb-3">${advisorLead}</p>
-        <div class="space-y-3">
-          ${Object.values(HOTEL_KB.rooms).map(room => {
-            const isRecommended = room.id === highlightedId;
-            return `
-              <div class="p-3.5 rounded-xl border ${isRecommended ? 'border-luxury-gold bg-luxury-goldSoft/25 ring-1 ring-luxury-gold/40' : 'border-slate-200 bg-luxury-ivory/70'} transition">
-                <div class="flex items-start justify-between gap-2">
-                  <div>
-                    <div class="flex items-center gap-1.5 flex-wrap">
-                      <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-luxury-navy text-luxury-gold">${room.badge}</span>
-                      ${isRecommended ? '<span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-emerald-100 text-emerald-800">★ Aria Recommends</span>' : ''}
-                    </div>
-                    <h4 class="font-serif font-bold text-base text-luxury-navy mt-1">${room.name}</h4>
-                  </div>
-                  <div class="text-right shrink-0">
-                    <span class="text-lg font-bold text-luxury-teal">$${room.price}</span>
-                    <span class="text-[11px] text-slate-500 block">per night</span>
-                  </div>
-                </div>
-                <p class="text-xs text-slate-600 mt-1 font-medium">${room.size} • ${room.bed} • Max ${room.maxGuests} Guests</p>
-                <p class="text-xs text-slate-500 mt-1">${room.perks}</p>
-                <p class="text-[11px] text-luxury-teal italic mt-1.5"><i class="fa-solid fa-sparkles text-luxury-gold mr-1"></i>${room.upsellNote}</p>
-                <button
-                  type="button"
-                  onclick="initiateRoomBooking('${room.id}')"
-                  class="mt-3 w-full py-2 px-4 rounded-xl bg-luxury-navy hover:bg-luxury-teal text-white text-xs font-bold tracking-wide transition shadow-sm cursor-pointer"
-                >
-                  Book This Suite ($${room.price}/night)
-                </button>
-              </div>
-            `;
-          }).join('')}
+      // Step 1: Visual Room Selection Cards inside Chat
+      const cards = Object.values(CATALOG.rooms).map(r => `
+        <div class="p-3.5 rounded-xl bg-brand-ivory border border-slate-200 hover:border-brand-teal/50 transition">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-brand-teal text-white">${r.tag}</span>
+              <h4 class="font-display font-bold text-sm text-slate-900 mt-1">${r.name}</h4>
+            </div>
+            <div class="text-right shrink-0">
+              <span class="font-display font-bold text-base text-brand-teal">${formatINR(r.price)}</span>
+              <span class="text-[11px] text-slate-500 block">/ night</span>
+            </div>
+          </div>
+          <p class="text-xs text-slate-600 mt-1">${r.size} • <strong>Max ${r.maxGuests} Guests</strong></p>
+          <p class="text-xs text-slate-500 mt-0.5">${r.perks}</p>
+          <button
+            type="button"
+            onclick="selectRoomCategory('${r.id}')"
+            class="mt-2.5 w-full py-2 px-3 rounded-xl bg-brand-teal hover:bg-brand-tealDark text-white text-xs font-bold transition cursor-pointer"
+          >
+            Select ${r.name}
+          </button>
         </div>
-      `;
+      `).join('');
 
-      appendBotMessage(cardsHTML, [
-        { label: '💑 Romantic Couple Stay', prompt: 'Suggest a room for a romantic couple' },
-        { label: '👨‍👩‍👧‍👦 Family Suite (4 Guests)', prompt: 'Suggest a room for family of 4' },
-        { label: '💼 Solo / Business Stay', prompt: 'Suggest a room for business trip' }
-      ]);
-    }
-
-    function initiateRoomBooking(roomId, prefillEntities = {}) {
-      const room = HOTEL_KB.rooms[roomId];
-      if (!room) return;
-
-      state.activeFlow = 'roomBooking';
-      state.flowStep = 'guestName';
-      state.flowDraft = {
-        room,
-        prefillGuests: prefillEntities.guests || null,
-        prefillNights: prefillEntities.nights || null
-      };
-
-      recordTelemetry('ROOM_BOOKING_STARTED', 0.99, true, { selectedRoom: room.name });
-
-      appendBotMessage(
-        `Excellent choice! I have reserved temporary availability for the <strong>${room.name}</strong> ($${room.price}/night).<br/><br/>
-        <strong>Step 1 of 5 — Guest Registration:</strong> May I have the <strong>Full Name</strong> of the primary guest for your official reservation voucher?`,
-        [{ label: '❌ Cancel Booking', prompt: 'cancel' }]
+      addBotMessage(
+        `<p class="mb-2.5"><strong>Step 1 of 5 — Choose Your Room:</strong> Select one of our luxury suites below (all rates include complimentary daily breakfast buffet):</p>
+         <div class="space-y-2.5">${cards}</div>`,
+        [
+          { label: 'Deluxe Garden (₹4,500)', cmd: 'Book deluxe room' },
+          { label: 'Ocean Suite (₹7,800)', cmd: 'Book ocean suite' },
+          { label: 'Royal Villa (₹12,500)', cmd: 'Book royal villa' }
+        ]
       );
     }
 
-    function handleRoomBookingStep(input, entities) {
-      const step = state.flowStep;
-      const room = state.flowDraft.room;
+    function selectRoomCategory(roomId, prefills = {}) {
+      const room = CATALOG.rooms[roomId];
+      if (!room) return;
 
-      // Step 1: Guest Name
-      if (step === 'guestName') {
-        if (input.length < 2 || !/^[a-zA-Z\s.'-]+$/.test(input)) {
-          recordTelemetry('VALIDATION_ERROR_NAME', 0.91, true, { input });
-          appendBotMessage(`⚠️ Please enter a valid guest name using alphabetic characters (e.g., <em>Rohan Mehta</em>).`);
-          return;
-        }
-        state.flowDraft.guestName = input;
-        state.flowStep = 'checkIn';
-        recordTelemetry('BOOKING_NAME_CAPTURED', 0.99, true, { guestName: input });
+      appState.flow = 'room';
+      appState.step = 'dateAndNights';
+      appState.draft = {
+        room,
+        prefillGuests: prefills.prefillGuests || null
+      };
 
-        const tomorrow = getFutureDateISO(1);
-        const weekend = getFutureDateISO(4);
-        appendBotMessage(
-          `Thank you, <strong>${escapeHTML(input)}</strong>! 😊<br/><br/>
-          <strong>Step 2 of 5 — Check-In Date:</strong> When will you be arriving? (Format: <code>YYYY-MM-DD</code>)`,
-          [
-            { label: `Tomorrow (${tomorrow})`, prompt: tomorrow },
-            { label: `In 4 Days (${weekend})`, prompt: weekend },
-            { label: '❌ Cancel', prompt: 'cancel' }
-          ]
-        );
+      // If user already gave a valid future date in their initial prompt (e.g. "tomorrow"), advance immediately
+      if (prefills.prefillDate && prefills.prefillDate >= getISOOffset(0)) {
+        appState.draft.checkIn = prefills.prefillDate;
+        appState.draft.nights = 2;
+        appState.draft.checkOut = getISOOffset(2);
+        appState.step = 'guests';
+        askRoomGuests();
         return;
       }
 
-      // Step 2: Check-In Date Validation (Blocks past/invalid dates)
-      if (step === 'checkIn') {
-        if (!/^\d{4}-\d{2}-\d{2}$/.test(input)) {
-          recordTelemetry('VALIDATION_ERROR_DATE_FORMAT', 0.93, true, { input });
-          appendBotMessage(`⚠️ Please provide the check-in date in <strong>YYYY-MM-DD</strong> format (for example, <code>${getFutureDateISO(1)}</code>).`);
-          return;
-        }
+      addBotMessage(
+        `Great choice! You selected the <strong>${room.name}</strong> (${formatINR(room.price)}/night).<br/><br/>
+         <strong>Step 2 of 5 — Check-In Date &amp; Stay Duration:</strong> Pick a quick option below or type your check-in date (e.g., <code>15 Dec</code> or <code>${getISOOffset(1)}</code>):`,
+        [
+          { label: `Today (${getDisplayDateOffset(0)} • 1 Night)`, cmd: 'Today (1 Night)' },
+          { label: `Tomorrow (${getDisplayDateOffset(1)} • 2 Nights)`, cmd: 'Tomorrow (2 Nights)' },
+          { label: `This Weekend (${getDisplayDateOffset(3)} • 3 Nights)`, cmd: 'This Weekend (3 Nights)' },
+          { label: '❌ Cancel', cmd: 'cancel' }
+        ]
+      );
+    }
 
-        const checkInDate = new Date(input + 'T00:00:00');
-        const today = new Date();
-        today.setHours(0, 0, 0, 0);
+    function handleRoomFlow(input) {
+      const room = appState.draft.room;
 
-        if (isNaN(checkInDate.getTime())) {
-          recordTelemetry('VALIDATION_ERROR_INVALID_DATE', 0.93, true, { input });
-          appendBotMessage(`⚠️ That date does not appear on the calendar. Please enter a valid future date in <strong>YYYY-MM-DD</strong> format.`);
-          return;
-        }
-
-        if (checkInDate < today) {
-          recordTelemetry('VALIDATION_BLOCKED_PAST_DATE', 0.97, true, { attemptedDate: input });
-          appendBotMessage(
-            `⚠️ <strong>Reception Date Validation:</strong> The date <code>${input}</code> has already passed. Please select today or a future check-in date (e.g., <code>${getFutureDateISO(1)}</code>).`
-          );
-          return;
-        }
-
-        state.flowDraft.checkIn = input;
-        state.flowStep = 'nights';
-        recordTelemetry('BOOKING_CHECKIN_VALIDATED', 0.99, true, { checkIn: input });
-
-        appendBotMessage(
-          `Check-in date confirmed for <strong>${input}</strong> (2:00 PM standard check-in). 📅<br/><br/>
-          <strong>Step 3 of 5 — Duration of Stay:</strong> How many <strong>nights</strong> would you like to stay? (1–30 nights)`,
-          [
-            { label: '1 Night', prompt: '1' },
-            { label: '2 Nights', prompt: '2' },
-            { label: '3 Nights', prompt: '3' },
-            { label: '5 Nights', prompt: '5' }
-          ]
-        );
-        return;
-      }
-
-      // Step 3: Nights & Automatic Check-Out Calculation (Guarantees checkOut > checkIn)
-      if (step === 'nights') {
-        const nights = parseInt(input, 10);
-        if (isNaN(nights) || nights < 1 || nights > 30) {
-          recordTelemetry('VALIDATION_ERROR_NIGHTS', 0.93, true, { input });
-          appendBotMessage(`⚠️ Please enter a valid stay duration between <strong>1 and 30 nights</strong>.`);
-          return;
-        }
-
-        const checkInObj = new Date(state.flowDraft.checkIn + 'T00:00:00');
-        const checkOutObj = new Date(checkInObj);
-        checkOutObj.setDate(checkOutObj.getDate() + nights);
-        const checkOutISO = checkOutObj.toISOString().split('T')[0];
-
-        state.flowDraft.nights = nights;
-        state.flowDraft.checkOut = checkOutISO;
-        state.flowStep = 'guests';
-        recordTelemetry('BOOKING_DURATION_SET', 0.99, true, { nights, checkOut: checkOutISO });
-
-        const chips = [];
-        for (let g = 1; g <= Math.min(room.maxGuests, 4); g++) {
-          chips.push({ label: `${g} Guest${g > 1 ? 's' : ''}`, prompt: `${g}` });
-        }
-
-        appendBotMessage(
-          `Wonderful — <strong>${nights} night${nights > 1 ? 's' : ''}</strong> (Check-out: <strong>${checkOutISO}</strong> at 11:00 AM).<br/><br/>
-          <strong>Step 4 of 5 — Party Size:</strong> How many <strong>guests</strong> will be staying? (Maximum capacity for ${room.name}: <strong>${room.maxGuests} guests</strong>)`,
-          chips
-        );
-        return;
-      }
-
-      // Step 4: Guest Count & Room Capacity Validation
-      if (step === 'guests') {
-        const guests = parseInt(input, 10);
-        if (isNaN(guests) || guests < 1) {
-          recordTelemetry('VALIDATION_ERROR_GUESTS', 0.93, true, { input });
-          appendBotMessage(`⚠️ Please enter at least <strong>1 guest</strong>.`);
-          return;
-        }
-
-        if (guests > room.maxGuests) {
-          recordTelemetry('VALIDATION_CAPACITY_OVERFLOW', 0.97, true, { requested: guests, maxAllowed: room.maxGuests });
-          appendBotMessage(
-            `⚠️ <strong>Room Capacity Advisory:</strong> The <strong>${room.name}</strong> comfortably accommodates up to <strong>${room.maxGuests} guests</strong>. For <strong>${guests} guests</strong>, please enter ${room.maxGuests} or fewer, or type <code>cancel</code> to switch to our 2-Bedroom Royal Family Villa (up to 5 guests).`,
+      // Step 2: Check-In Date & Nights
+      if (appState.step === 'dateAndNights') {
+        const parsedDate = parseFlexibleDate(input);
+        if (!parsedDate) {
+          addBotMessage(
+            `⚠️ I couldn't recognize that date. Please tap one of the quick buttons or type a date like <strong>15 Dec</strong> or <strong>${getISOOffset(1)}</strong>.`,
             [
-              { label: `Proceed with ${room.maxGuests} Guests`, prompt: `${room.maxGuests}` },
-              { label: 'Switch to Royal Family Villa', prompt: 'cancel' }
+              { label: 'Today (1 Night)', cmd: 'Today (1 Night)' },
+              { label: 'Tomorrow (2 Nights)', cmd: 'Tomorrow (2 Nights)' },
+              { label: 'This Weekend (3 Nights)', cmd: 'This Weekend (3 Nights)' }
             ]
           );
           return;
         }
 
-        state.flowDraft.guests = guests;
-        state.flowStep = 'specialRequests';
-        recordTelemetry('BOOKING_GUESTS_VALIDATED', 0.99, true, { guests });
+        const todayISO = getISOOffset(0);
+        if (parsedDate < todayISO) {
+          logIntent('PAST_DATE_BLOCKED', 99, true);
+          addBotMessage(
+            `⚠️ <strong>Date Validation:</strong> The date <strong>${parsedDate}</strong> is in the past. Please choose today or a future check-in date:`,
+            [
+              { label: 'Today (1 Night)', cmd: 'Today (1 Night)' },
+              { label: 'Tomorrow (2 Nights)', cmd: 'Tomorrow (2 Nights)' },
+              { label: 'This Weekend (3 Nights)', cmd: 'This Weekend (3 Nights)' }
+            ]
+          );
+          return;
+        }
 
-        appendBotMessage(
-          `<strong>Step 5 of 5 — Personal Preferences & Add-Ons:</strong> Would you like any special arrangements for your stay? (e.g., <em>Pure-Veg Dining, High Floor, Extra Bed, Airport Pickup +$35, or None</em>)`,
+        const nightMatch = input.match(/(\d+)\s*night/i);
+        const nights = nightMatch ? Math.min(Math.max(parseInt(nightMatch[1], 10), 1), 30) : 2;
+
+        const outObj = new Date(parsedDate + 'T00:00:00');
+        outObj.setDate(outObj.getDate() + nights);
+        const checkOutISO = outObj.toISOString().split('T')[0];
+
+        appState.draft.checkIn = parsedDate;
+        appState.draft.nights = nights;
+        appState.draft.checkOut = checkOutISO;
+        appState.step = 'guests';
+        askRoomGuests();
+        return;
+      }
+
+      // Step 3: Number of Guests + Capacity Guard
+      if (appState.step === 'guests') {
+        const numMatch = input.match(/\d+/);
+        const guests = numMatch ? parseInt(numMatch[0], 10) : NaN;
+        if (isNaN(guests) || guests < 1) {
+          addBotMessage(`⚠️ Please select or enter a valid number of guests (1 or more).`);
+          return;
+        }
+
+        if (guests > room.maxGuests) {
+          logIntent('CAPACITY_OVERFLOW_GUARD', 99, true);
+          addBotMessage(
+            `⚠️ <strong>Room Capacity Advisory:</strong> The <strong>${room.name}</strong> accommodates up to <strong>${room.maxGuests} guests</strong>. For <strong>${guests} guests</strong>, you can switch to our 2-Bedroom <strong>Royal Executive Villa</strong> (up to 5 guests) or continue with ${room.maxGuests} guests:`,
+            [
+              { label: 'Upgrade to Royal Villa (Max 5)', cmd: 'Switch to Royal Villa' },
+              { label: `Keep ${room.maxGuests} Guests`, cmd: `${room.maxGuests}` },
+              { label: '❌ Cancel', cmd: 'cancel' }
+            ]
+          );
+          appState.step = 'guestsOrUpgrade';
+          return;
+        }
+
+        appState.draft.guests = guests;
+        appState.step = 'guestName';
+        askGuestName();
+        return;
+      }
+
+      // Handle Upgrade Decision after Capacity Warning
+      if (appState.step === 'guestsOrUpgrade') {
+        if (/villa|upgrade|royal|switch/i.test(input)) {
+          appState.draft.room = CATALOG.rooms.executive;
+          appState.draft.guests = 4;
+          appState.step = 'guestName';
+          addBotMessage(`Upgraded to the <strong>Royal Executive Villa</strong>! 🎉`);
+          askGuestName();
+          return;
+        }
+        const numMatch = input.match(/\d+/);
+        const g = numMatch ? parseInt(numMatch[0], 10) : room.maxGuests;
+        if (g >= 1 && g <= room.maxGuests) {
+          appState.draft.guests = g;
+          appState.step = 'guestName';
+          askGuestName();
+          return;
+        }
+        addBotMessage(`Please choose <strong>Upgrade to Royal Villa</strong> or enter ${room.maxGuests} or fewer guests.`);
+        return;
+      }
+
+      // Step 4: Guest Full Name
+      if (appState.step === 'guestName') {
+        if (input.length < 2 || !/[a-zA-Z]{2,}/.test(input) || /^\d+$/.test(input)) {
+          addBotMessage(`⚠️ Please enter a valid guest name using letters (for example, <em>Harsh Chaurasiya</em>).`);
+          return;
+        }
+        appState.draft.guestName = input;
+        appState.step = 'addons';
+
+        addBotMessage(
+          `Thank you, <strong>${escapeHTML(input)}</strong>! 😊<br/><br/>
+           <strong>Step 5 of 5 — Optional Add-Ons:</strong> Daily Breakfast Buffet is already <strong>FREE</strong>. Would you like to add anything else before I generate your voucher?`,
           [
-            { label: '🥗 Pure-Veg Dining & High Floor', prompt: 'Pure-Veg Dining & High Floor' },
-            { label: '🚕 Add Airport Chauffeur (+$35)', prompt: 'Add Airport Chauffeur (+$35)' },
-            { label: '🛏️ Extra Rollaway Bed (+$25)', prompt: 'Extra Rollaway Bed (+$25)' },
-            { label: '✨ Standard (No Add-Ons)', prompt: 'None' }
+            { label: '✅ No Add-Ons — Confirm Now', cmd: 'No Add-ons' },
+            { label: '✈️ Airport Chauffeur (+₹1,200)', cmd: 'Airport Chauffeur (+₹1,200)' },
+            { label: '🛏️ Extra Bed (+₹1,000)', cmd: 'Extra Bed (+₹1,000)' }
           ]
         );
         return;
       }
 
-      // Step 5: Special Requests & Final Official Voucher Generation
-      if (step === 'specialRequests') {
-        let addonCost = 0;
-        if (/airport|chauffeur|35/i.test(input)) addonCost += 35;
-        if (/extra bed|rollaway|25/i.test(input)) addonCost += 25;
+      // Step 5: Add-ons & Final Official Voucher
+      if (appState.step === 'addons') {
+        let addonFee = 0;
+        let addonLabel = 'Free Breakfast Buffet Included';
+        if (/airport|chauffeur|1200|1,200/i.test(input)) {
+          addonFee = 1200;
+          addonLabel = 'Airport Chauffeur Pickup + Free Breakfast';
+        } else if (/extra bed|1000|1,000/i.test(input)) {
+          addonFee = 1000;
+          addonLabel = 'Extra Rollaway Bed + Free Breakfast';
+        }
 
-        state.flowDraft.specialRequests = input;
-        state.flowDraft.addonCost = addonCost;
-        finalizeOfficialRoomVoucher();
+        const r = appState.draft.room;
+        const roomTotal = r.price * appState.draft.nights;
+        const gst = Math.round((roomTotal + addonFee) * 0.12);
+        const grandTotal = roomTotal + addonFee + gst;
+        const bookingId = 'AUR-' + Math.floor(1000 + Math.random() * 9000);
+
+        const voucherData = {
+          id: bookingId,
+          category: 'Room',
+          title: r.name,
+          subtitle: `${appState.draft.guestName} • ${appState.draft.checkIn} to ${appState.draft.checkOut} (${appState.draft.nights}N, ${appState.draft.guests}G)`,
+          amount: grandTotal,
+          meta: {
+            guestName: appState.draft.guestName,
+            checkIn: appState.draft.checkIn,
+            checkOut: appState.draft.checkOut,
+            nights: appState.draft.nights,
+            guests: appState.draft.guests,
+            addonLabel,
+            roomTotal,
+            addonFee,
+            gst
+          }
+        };
+
+        appState.folio.push(voucherData);
+        appState.flow = null;
+        appState.step = null;
+        appState.draft = {};
+
+        logIntent('ROOM_VOUCHER_CONFIRMED', 100, true);
+        renderFolioPanel();
+        notifyToast(`Room Voucher #${bookingId} Confirmed!`, 'success');
+
+        const copyPayload = `AURASTAY VOUCHER #${bookingId} | Guest: ${voucherData.meta.guestName} | Room: ${r.name} | Dates: ${voucherData.meta.checkIn} to ${voucherData.meta.checkOut} | Total Paid/Payable: ${formatINR(grandTotal)}`;
+
+        addBotMessage(
+          `<div class="rounded-2xl border-2 border-brand-gold bg-brand-goldLight/40 p-4 shadow-xs">
+            <div class="flex items-center justify-between border-b border-slate-200 pb-2.5 mb-3">
+              <div>
+                <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">
+                  ✓ Official Confirmation Voucher
+                </span>
+                <h4 class="font-display font-bold text-base text-slate-900 mt-1">${r.name}</h4>
+              </div>
+              <div class="text-right">
+                <span class="text-[10px] text-slate-400 uppercase block">Booking ID</span>
+                <span class="font-mono font-bold text-sm text-brand-teal">#${bookingId}</span>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2 text-xs text-slate-700 mb-3">
+              <div class="p-2 rounded-lg bg-white border border-slate-200/70">
+                <span class="text-[10px] text-slate-400 block">Guest Name</span>
+                <strong>${escapeHTML(voucherData.meta.guestName)}</strong>
+              </div>
+              <div class="p-2 rounded-lg bg-white border border-slate-200/70">
+                <span class="text-[10px] text-slate-400 block">Occupancy</span>
+                <strong>${voucherData.meta.nights} Night(s) • ${voucherData.meta.guests} Guest(s)</strong>
+              </div>
+              <div class="p-2 rounded-lg bg-white border border-slate-200/70">
+                <span class="text-[10px] text-slate-400 block">Check-In (2:00 PM)</span>
+                <strong>${voucherData.meta.checkIn}</strong>
+              </div>
+              <div class="p-2 rounded-lg bg-white border border-slate-200/70">
+                <span class="text-[10px] text-slate-400 block">Check-Out (11:00 AM)</span>
+                <strong>${voucherData.meta.checkOut}</strong>
+              </div>
+            </div>
+
+            <div class="p-3 rounded-xl bg-brand-teal text-white text-xs space-y-1">
+              <div class="flex justify-between text-slate-200">
+                <span>Room Tariff (${formatINR(r.price)} × ${voucherData.meta.nights}N)</span>
+                <span>${formatINR(roomTotal)}</span>
+              </div>
+              <div class="flex justify-between text-slate-200">
+                <span>${addonLabel}</span>
+                <span>${addonFee > 0 ? formatINR(addonFee) : 'FREE'}</span>
+              </div>
+              <div class="flex justify-between text-slate-200">
+                <span>Hospitality GST (12%)</span>
+                <span>${formatINR(gst)}</span>
+              </div>
+              <div class="flex justify-between font-bold text-sm pt-1.5 border-t border-white/15 text-amber-300">
+                <span>Grand Total</span>
+                <span>${formatINR(grandTotal)}</span>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              onclick="copyTextSafe('${copyPayload.replace(/'/g, "\\'")}')"
+              class="mt-3 w-full py-2 px-3 rounded-xl bg-white hover:bg-slate-50 text-brand-teal border border-slate-300 text-xs font-bold transition flex items-center justify-center gap-1.5 cursor-pointer"
+            >
+              <i class="fa-solid fa-copy"></i> Copy Official Voucher
+            </button>
+          </div>`,
+          [
+            { label: '🗺️ Plan Sightseeing Tour', cmd: 'Plan a 2 day trip' },
+            { label: '💆 Book Ayurveda Spa', cmd: 'Book spa' },
+            { label: '📋 View Guest Folio', cmd: 'My folio' }
+          ]
+        );
       }
     }
 
-    function finalizeOfficialRoomVoucher() {
-      const d = state.flowDraft;
-      const roomSubtotal = d.room.price * d.nights;
-      const taxes = Math.round((roomSubtotal + d.addonCost) * 0.12);
-      const grandTotal = roomSubtotal + d.addonCost + taxes;
-      const voucherId = 'AUR-' + Math.floor(1000 + Math.random() * 9000);
+    function askRoomGuests() {
+      const r = appState.draft.room;
+      addBotMessage(
+        `Check-in confirmed for <strong>${appState.draft.checkIn}</strong> (${appState.draft.nights} Night(s), Check-out: <strong>${appState.draft.checkOut}</strong>).<br/><br/>
+         <strong>Step 3 of 5 — Number of Guests:</strong> How many guests will be staying? (Max capacity for ${r.name}: <strong>${r.maxGuests}</strong>)`,
+        [
+          { label: '1 Guest', cmd: '1' },
+          { label: '2 Guests', cmd: '2' },
+          { label: '3 Guests', cmd: '3' },
+          { label: '4 Guests', cmd: '4' }
+        ]
+      );
+    }
 
-      const bookingRecord = {
-        id: voucherId,
-        guestName: d.guestName,
-        roomName: d.room.name,
-        nightlyRate: d.room.price,
-        checkIn: d.checkIn,
-        checkOut: d.checkOut,
-        nights: d.nights,
-        guests: d.guests,
-        specialRequests: d.specialRequests,
-        roomSubtotal,
-        addonCost: d.addonCost,
-        taxes,
-        total: grandTotal,
-        checkedIn: false
-      };
-
-      state.bookings.push(bookingRecord);
-      state.activeFlow = null;
-      state.flowStep = null;
-      state.flowDraft = {};
-
-      recordTelemetry('ROOM_BOOKING_CONFIRMED', 1.0, true, { voucherId, grandTotal });
-      renderGuestFolio();
-      showToast(`Official Voucher #${voucherId} Confirmed!`, 'success');
-
-      const plainVoucherSummary = `AURASTAY OFFICIAL VOUCHER #${voucherId} | Guest: ${bookingRecord.guestName} | Suite: ${bookingRecord.roomName} | Check-In: ${bookingRecord.checkIn} | Check-Out: ${bookingRecord.checkOut} (${bookingRecord.nights} Nights, ${bookingRecord.guests} Guests) | Total: $${grandTotal}`;
-
-      const voucherHTML = `
-        <div class="rounded-2xl border-2 border-luxury-gold bg-gradient-to-br from-white via-luxury-ivory to-luxury-goldSoft/30 p-4 shadow-md">
-          <div class="flex items-center justify-between border-b border-slate-200 pb-3 mb-3">
-            <div>
-              <span class="text-[10px] font-bold uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">
-                <i class="fa-solid fa-circle-check mr-1"></i>Official Confirmed Voucher
-              </span>
-              <h4 class="font-serif font-bold text-lg text-luxury-navy mt-1">AuraStay Luxury Resort & Spa</h4>
-            </div>
-            <div class="text-right">
-              <span class="text-[10px] uppercase tracking-wider text-slate-400 block">Reservation ID</span>
-              <span class="font-mono font-bold text-base text-luxury-teal">#${voucherId}</span>
-            </div>
-          </div>
-
-          <div class="grid grid-cols-2 gap-2.5 text-xs text-slate-700 mb-3">
-            <div class="p-2 rounded-lg bg-white/80 border border-slate-200/70">
-              <span class="text-[10px] uppercase text-slate-400 block">Primary Guest</span>
-              <strong class="text-luxury-navy">${escapeHTML(bookingRecord.guestName)}</strong>
-            </div>
-            <div class="p-2 rounded-lg bg-white/80 border border-slate-200/70">
-              <span class="text-[10px] uppercase text-slate-400 block">Suite Reserved</span>
-              <strong class="text-luxury-navy">${bookingRecord.roomName}</strong>
-            </div>
-            <div class="p-2 rounded-lg bg-white/80 border border-slate-200/70">
-              <span class="text-[10px] uppercase text-slate-400 block">Check-In / Out</span>
-              <strong>${bookingRecord.checkIn} → ${bookingRecord.checkOut}</strong>
-            </div>
-            <div class="p-2 rounded-lg bg-white/80 border border-slate-200/70">
-              <span class="text-[10px] uppercase text-slate-400 block">Stay & Occupancy</span>
-              <strong>${bookingRecord.nights} Night(s) • ${bookingRecord.guests} Guest(s)</strong>
-            </div>
-          </div>
-
-          <div class="text-xs text-slate-600 bg-white/80 p-2 rounded-lg border border-slate-200/70 mb-3">
-            <span class="text-slate-400 font-semibold">Preferences & Add-Ons:</span> ${escapeHTML(bookingRecord.specialRequests)}
-          </div>
-
-          <!-- Itemized Bill Breakdown -->
-          <div class="bg-luxury-navy text-white rounded-xl p-3 text-xs space-y-1.5">
-            <div class="flex justify-between text-slate-300">
-              <span>Suite Tariff ($${bookingRecord.nightlyRate} × ${bookingRecord.nights} nights)</span>
-              <span>$${bookingRecord.roomSubtotal}</span>
-            </div>
-            ${bookingRecord.addonCost > 0 ? `
-              <div class="flex justify-between text-amber-200">
-                <span>Selected Front-Desk Add-Ons</span>
-                <span>$${bookingRecord.addonCost}</span>
-              </div>
-            ` : ''}
-            <div class="flex justify-between text-slate-300">
-              <span>Luxury Hospitality & GST (12%)</span>
-              <span>$${bookingRecord.taxes}</span>
-            </div>
-            <div class="flex justify-between font-bold text-sm pt-1.5 border-t border-white/15 text-luxury-gold">
-              <span>Total Folio Amount</span>
-              <span>$${bookingRecord.total}</span>
-            </div>
-          </div>
-
-          <div class="mt-3 flex items-center justify-between gap-2">
-            <button
-              type="button"
-              onclick="copyVoucherToClipboard('${plainVoucherSummary.replace(/'/g, "\\'")}')"
-              class="flex-1 py-2 px-3 rounded-xl bg-white hover:bg-slate-100 text-luxury-navy border border-slate-300 text-xs font-bold transition flex items-center justify-center gap-1.5 cursor-pointer"
-            >
-              <i class="fa-solid fa-copy text-luxury-teal"></i> Copy Voucher
-            </button>
-            <button
-              type="button"
-              onclick="triggerQuickPrompt('Plan a sightseeing trip')"
-              class="flex-1 py-2 px-3 rounded-xl bg-luxury-teal hover:bg-luxury-navy text-white text-xs font-bold transition flex items-center justify-center gap-1.5 cursor-pointer"
-            >
-              <i class="fa-solid fa-route"></i> Add Sightseeing Plan
-            </button>
-          </div>
-        </div>
-        <p class="text-xs text-slate-600 mt-2.5">Your reservation is saved in your <strong>Guest Folio</strong> on the right! Would you like me to arrange a curated local sightseeing itinerary or reserve a spa/dining slot?</p>
-      `;
-
-      appendBotMessage(voucherHTML, [
-        { label: '🗺️ Plan Sightseeing Tour', prompt: 'Plan a sightseeing trip' },
-        { label: '💆 Reserve Ayurveda Spa', prompt: 'Book spa session' },
-        { label: '🍽️ Book Rooftop Dinner', prompt: 'Book rooftop dinner' },
-        { label: '📋 View My Folio', prompt: 'View my folio' }
-      ]);
+    function askGuestName() {
+      addBotMessage(
+        `<strong>Step 4 of 5 — Guest Full Name:</strong> Please enter the primary guest's full name for the reservation voucher:`,
+        [{ label: '❌ Cancel', cmd: 'cancel' }]
+      );
     }
 
     // ============================================================================
-    // MODULE B: CURATED TRAVEL PLANNER & CONFIRMED ITINERARY PASS (#TRV-XXXX)
+    // FLOW 2: CURATED TRAVEL & SIGHTSEEING CONCIERGE (#TRV-XXXX)
     // ============================================================================
-    function renderTravelPlanner(entities = {}) {
-      let preferredPlanId = null;
-      if (entities.days === 1) preferredPlanId = 'heritage';
-      else if (entities.days === 2) preferredPlanId = 'coastal';
-      else if (entities.days >= 3) preferredPlanId = 'family3day';
+    function showTravelPlanner(lower = '') {
+      let highlight = 'day2';
+      if (lower.includes('1 day') || lower.includes('1-day')) highlight = 'day1';
+      else if (lower.includes('3 day') || lower.includes('3-day')) highlight = 'day3';
 
-      const introText = preferredPlanId
-        ? `Based on your <strong>${entities.days}-day</strong> timeframe, here is our top curated travel plan along with our other signature excursions:`
-        : `Our Concierge Travel Desk has curated private chauffeur-driven sightseeing itineraries starting right from the AuraStay lobby:`;
-
-      const plansHTML = `
-        <p class="mb-3">${introText}</p>
-        <div class="space-y-3">
-          ${Object.values(HOTEL_KB.travelPlans).map(plan => {
-            const isHighlighted = plan.id === preferredPlanId;
-            return `
-              <div class="p-3.5 rounded-xl border ${isHighlighted ? 'border-luxury-gold bg-luxury-goldSoft/25 ring-1 ring-luxury-gold/40' : 'border-slate-200 bg-luxury-ivory/70'}">
-                <div class="flex items-start justify-between gap-2">
-                  <div>
-                    <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-luxury-teal text-white">${plan.code} ITINERARY</span>
-                    <h4 class="font-serif font-bold text-sm sm:text-base text-luxury-navy mt-1">${plan.title}</h4>
-                  </div>
-                  <div class="text-right shrink-0">
-                    <span class="text-base font-bold text-luxury-teal">$${plan.price}</span>
-                    <span class="text-[10px] text-slate-500 block">all-inclusive</span>
-                  </div>
-                </div>
-                <p class="text-[11px] text-slate-500 mt-1"><i class="fa-regular fa-clock mr-1"></i>${plan.duration} • <i class="fa-solid fa-road mr-1"></i>${plan.distance}</p>
-                <ul class="mt-2 space-y-1 text-xs text-slate-700 bg-white/80 p-2.5 rounded-lg border border-slate-200/70">
-                  ${plan.highlights.map(h => `<li class="flex items-start gap-1.5"><span class="text-luxury-gold font-bold">•</span><span>${h}</span></li>`).join('')}
-                </ul>
-                <button
-                  type="button"
-                  onclick="startTravelPlanConfirmation('${plan.id}')"
-                  class="mt-2.5 w-full py-2 px-3 rounded-xl bg-luxury-navy hover:bg-luxury-teal text-white text-xs font-bold transition shadow-sm cursor-pointer"
-                >
-                  Confirm Travel Plan & Book Private Cab ($${plan.price})
-                </button>
+      const tourCards = Object.values(CATALOG.tours).map(t => {
+        const isPick = t.id === highlight;
+        return `
+          <div class="p-3.5 rounded-xl border ${isPick ? 'border-brand-gold bg-brand-goldLight/30' : 'border-slate-200 bg-brand-ivory'}">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-brand-teal text-white">${t.code}</span>
+                <h4 class="font-display font-bold text-sm text-slate-900 mt-1">${t.name}</h4>
               </div>
-            `;
-          }).join('')}
-        </div>
-      `;
-
-      appendBotMessage(plansHTML, [
-        { label: '🏛️ 1-Day Heritage Tour ($75)', prompt: 'Plan a 1 day sightseeing trip' },
-        { label: '🌊 2-Day Coastal Retreat ($145)', prompt: 'Plan a 2 day sightseeing trip' },
-        { label: '✈️ Airport Chauffeur Transfer', prompt: 'Book airport transfer' }
-      ]);
-    }
-
-    function startTravelPlanConfirmation(planId) {
-      const plan = HOTEL_KB.travelPlans[planId];
-      if (!plan) return;
-
-      state.activeFlow = 'travelBooking';
-      state.flowStep = 'tourDate';
-      state.flowDraft = {
-        plan,
-        guestName: state.bookings.length > 0 ? state.bookings[state.bookings.length - 1].guestName : null
-      };
-
-      recordTelemetry('TRAVEL_PLAN_SELECTED', 0.99, true, { planTitle: plan.title });
-
-      const tomorrow = getFutureDateISO(1);
-      const dayAfter = getFutureDateISO(2);
-      appendBotMessage(
-        `Wonderful! Let's lock in your <strong>${plan.title}</strong> (${plan.priceLabel}).<br/><br/>
-        Which <strong>date</strong> would you like your private chauffeur and guide to depart from AuraStay? (Format: <code>YYYY-MM-DD</code>)`,
-        [
-          { label: `Tomorrow (${tomorrow})`, prompt: tomorrow },
-          { label: `In 2 Days (${dayAfter})`, prompt: dayAfter },
-          { label: '❌ Cancel', prompt: 'cancel' }
-        ]
-      );
-    }
-
-    function handleTravelBookingStep(input) {
-      if (state.flowStep === 'tourDate') {
-        if (!/^\d{4}-\d{2}-\d{2}$/.test(input)) {
-          appendBotMessage(`⚠️ Please enter a valid tour date in <strong>YYYY-MM-DD</strong> format (e.g., <code>${getFutureDateISO(1)}</code>).`);
-          return;
-        }
-        const chosen = new Date(input + 'T00:00:00');
-        const today = new Date();
-        today.setHours(0, 0, 0, 0);
-        if (isNaN(chosen.getTime()) || chosen < today) {
-          appendBotMessage(`⚠️ Please select today or an upcoming future date in <strong>YYYY-MM-DD</strong> format.`);
-          return;
-        }
-
-        state.flowDraft.tourDate = input;
-        if (state.flowDraft.guestName) {
-          finalizeTravelPass();
-        } else {
-          state.flowStep = 'guestName';
-          appendBotMessage(`Got it for <strong>${input}</strong>! Under which <strong>Guest Name</strong> should we issue the Travel Itinerary Pass?`);
-        }
-        return;
-      }
-
-      if (state.flowStep === 'guestName') {
-        if (input.length < 2) {
-          appendBotMessage(`⚠️ Please enter a valid guest name.`);
-          return;
-        }
-        state.flowDraft.guestName = input;
-        finalizeTravelPass();
-      }
-    }
-
-    function finalizeTravelPass() {
-      const d = state.flowDraft;
-      const passId = 'TRV-' + Math.floor(1000 + Math.random() * 9000);
-      const record = {
-        id: passId,
-        type: 'Sightseeing Itinerary',
-        title: d.plan.title,
-        guestName: d.guestName,
-        date: d.tourDate,
-        price: d.plan.price,
-        details: d.plan.duration
-      };
-
-      state.travelPlans.push(record);
-      state.activeFlow = null;
-      state.flowStep = null;
-      state.flowDraft = {};
-
-      recordTelemetry('TRAVEL_PLAN_CONFIRMED', 1.0, true, { passId, title: record.title });
-      renderGuestFolio();
-      showToast(`Travel Itinerary Pass #${passId} Confirmed!`, 'success');
-
-      appendBotMessage(
-        `<div class="rounded-xl border-2 border-luxury-teal bg-gradient-to-br from-white to-luxury-ivory p-4 shadow-sm">
-          <div class="flex items-center justify-between border-b border-slate-200 pb-2 mb-2.5">
-            <div>
-              <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-emerald-100 text-emerald-800">✓ Confirmed Travel Pass</span>
-              <h4 class="font-serif font-bold text-base text-luxury-navy mt-1">${escapeHTML(record.title)}</h4>
+              <span class="font-display font-bold text-base text-brand-teal shrink-0">${formatINR(t.price)}</span>
             </div>
-            <span class="font-mono font-bold text-sm text-luxury-teal">#${passId}</span>
+            <p class="text-[11px] text-slate-500 mt-0.5">${t.duration}</p>
+            <ul class="mt-2 space-y-1 text-xs text-slate-700 bg-white p-2.5 rounded-lg border border-slate-200/70">
+              ${t.highlights.map(h => `<li>• ${h}</li>`).join('')}
+            </ul>
+            <button
+              type="button"
+              onclick="confirmTourBooking('${t.id}')"
+              class="mt-2.5 w-full py-2 px-3 rounded-xl bg-brand-teal hover:bg-brand-tealDark text-white text-xs font-bold transition cursor-pointer"
+            >
+              Confirm Private Cab &amp; Guide (${formatINR(t.price)})
+            </button>
           </div>
-          <div class="text-xs text-slate-700 space-y-1">
-            <p><strong>Lead Guest:</strong> ${escapeHTML(record.guestName)}</p>
-            <p><strong>Departure Date:</strong> ${record.date} at 9:00 AM (Lobby Porte-Cochère)</p>
-            <p><strong>Package Tariff:</strong> <span class="font-bold text-luxury-teal">$${record.price}</span> (Added to Guest Folio)</p>
-          </div>
-        </div>
-        <p class="text-xs text-slate-600 mt-2">Your chauffeur details will be sent 1 hour before departure. Would you also like to reserve a spa session or dinner table after your tour?</p>`,
+        `;
+      }).join('');
+
+      addBotMessage(
+        `<p class="mb-2.5">Here are our curated sightseeing itineraries with private chauffeur &amp; certified local guide starting from AuraStay:</p>
+         <div class="space-y-2.5">${tourCards}</div>`,
         [
-          { label: '💆 Book Evening Spa', prompt: 'Book spa session' },
-          { label: '🍽️ Book Rooftop Dinner', prompt: 'Book rooftop dinner' },
-          { label: '📋 View My Folio', prompt: 'View my folio' }
+          { label: '🏛️ Book 1-Day Tour (₹2,500)', cmd: 'Book 1 day tour' },
+          { label: '🌊 Book 2-Day Escape (₹4,800)', cmd: 'Book 2 day escape' },
+          { label: '✈️ Book Airport Transfer', cmd: 'Book airport pickup' }
         ]
       );
     }
 
-    // --- Airport / Railway Chauffeur Transfer ---
-    function startAirportTransferFlow() {
-      state.activeFlow = 'airportTransfer';
-      state.flowStep = 'flightDetails';
-      state.flowDraft = {};
+    function confirmTourBooking(tourId) {
+      const tour = CATALOG.tours[tourId] || CATALOG.tours.day2;
+      const tourCode = 'TRV-' + Math.floor(1000 + Math.random() * 9000);
 
-      appendBotMessage(
-        `Our <strong>24/7 Chauffeur Airport & Railway Transfer</strong> is ready ($35 private luxury sedan; complimentary for Royal Villa guests).<br/><br/>
-        Please enter your <strong>Flight/Train Number & Arrival Time</strong> (e.g., <em>Flight AI-402 at 3:30 PM</em>):`,
-        [
-          { label: 'Flight AI-402 • 3:30 PM', prompt: 'Flight AI-402 at 3:30 PM' },
-          { label: 'Rajdhani Express • 10:15 AM', prompt: 'Rajdhani Express at 10:15 AM' },
-          { label: '❌ Cancel', prompt: 'cancel' }
-        ]
-      );
-    }
-
-    function handleAirportTransferStep(input) {
-      if (input.length < 3) {
-        appendBotMessage(`⚠️ Please enter your flight/train number or pickup time.`);
-        return;
-      }
-      const passId = 'TRV-' + Math.floor(1000 + Math.random() * 9000);
-      const guestName = state.bookings.length > 0 ? state.bookings[state.bookings.length - 1].guestName : 'Valued Guest';
-
-      state.travelPlans.push({
-        id: passId,
-        type: 'Chauffeur Transfer',
-        title: `Airport/Station Chauffeur (${input})`,
-        guestName,
-        date: 'Scheduled Arrival',
-        price: 35,
-        details: 'Meet & Greet at Arrival Gate with Gold Placard'
+      appState.folio.push({
+        id: tourCode,
+        category: 'Travel',
+        title: tour.name,
+        subtitle: `Tomorrow 9:00 AM • Private Chauffeur + Guide`,
+        amount: tour.price
       });
 
-      state.activeFlow = null;
-      state.flowStep = null;
-      recordTelemetry('CHAUFFEUR_TRANSFER_CONFIRMED', 0.99, true, { passId, arrival: input });
-      renderGuestFolio();
-      showToast(`Chauffeur Transfer #${passId} Confirmed!`, 'success');
+      logIntent('TOUR_ITINERARY_CONFIRMED', 99, true);
+      renderFolioPanel();
+      notifyToast(`Travel Itinerary #${tourCode} Confirmed!`, 'success');
 
-      appendBotMessage(
-        `<div class="p-3.5 rounded-xl bg-luxury-ivory border border-luxury-teal/40 text-xs space-y-1">
-          <div class="flex justify-between font-bold text-luxury-navy">
-            <span><i class="fa-solid fa-car-side text-luxury-teal mr-1.5"></i>Chauffeur Transfer Confirmed</span>
-            <span class="font-mono text-luxury-teal">#${passId}</span>
+      addBotMessage(
+        `<div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-300 text-xs space-y-1">
+          <div class="flex justify-between font-bold text-emerald-950">
+            <span><i class="fa-solid fa-route text-brand-teal mr-1.5"></i>Travel Itinerary Confirmed</span>
+            <span class="font-mono text-brand-teal">#${tourCode}</span>
           </div>
-          <p><strong>Schedule:</strong> ${escapeHTML(input)}</p>
-          <p><strong>Tariff:</strong> $35 (Added to Guest Folio; waived for Royal Villa guests)</p>
-          <p class="text-slate-500 text-[11px]">Our uniformed chauffeur will greet you at the exit gate holding an AuraStay gold placard.</p>
+          <p class="text-slate-800"><strong>Package:</strong> ${tour.name}</p>
+          <p class="text-slate-700"><strong>Pickup:</strong> Tomorrow at 9:00 AM from AuraStay Main Porch</p>
+          <p class="text-slate-700"><strong>Tariff:</strong> ${formatINR(tour.price)} (Added to Guest Folio)</p>
         </div>`,
         [
-          { label: '🛏️ Suggest a Room', prompt: 'Suggest a room' },
-          { label: '📋 View My Folio', prompt: 'View my folio' }
+          { label: '🛏️ Book a Room', cmd: 'Book a room' },
+          { label: '💆 Book Evening Spa', cmd: 'Book spa' },
+          { label: '📋 View Guest Folio', cmd: 'My folio' }
+        ]
+      );
+    }
+
+    function handleTourFlow(input) {
+      appState.flow = null;
+      confirmTourBooking('day2');
+    }
+
+    function startAirportTransfer() {
+      appState.flow = 'airport';
+      appState.step = 'flight';
+      addBotMessage(
+        `Our <strong>24/7 Airport &amp; Railway Chauffeur</strong> is available (${formatINR(1200)} private AC sedan; complimentary for Royal Villa guests).<br/><br/>
+         Please share your <strong>Flight/Train Number &amp; Arrival Time</strong>:`,
+        [
+          { label: 'Flight AI-402 • 3:30 PM', cmd: 'Flight AI-402 at 3:30 PM' },
+          { label: 'IndiGo 6E-215 • 7:45 PM', cmd: 'IndiGo 6E-215 at 7:45 PM' },
+          { label: '❌ Cancel', cmd: 'cancel' }
+        ]
+      );
+    }
+
+    function handleAirportFlow(input) {
+      const code = 'TRV-' + Math.floor(1000 + Math.random() * 9000);
+      appState.folio.push({
+        id: code,
+        category: 'Transfer',
+        title: `Airport Chauffeur (${input})`,
+        subtitle: 'Meet & Greet at Arrival Gate with AuraStay Placard',
+        amount: 1200
+      });
+      appState.flow = null;
+      appState.step = null;
+      logIntent('AIRPORT_PICKUP_CONFIRMED', 99, true);
+      renderFolioPanel();
+      notifyToast(`Chauffeur Transfer #${code} Confirmed!`, 'success');
+
+      addBotMessage(
+        `<div class="p-3.5 rounded-xl bg-brand-ivory border border-brand-teal/40 text-xs space-y-1">
+          <div class="flex justify-between font-bold text-brand-teal">
+            <span><i class="fa-solid fa-car mr-1.5"></i>Airport Chauffeur Confirmed</span>
+            <span class="font-mono">#${code}</span>
+          </div>
+          <p><strong>Arrival Details:</strong> ${escapeHTML(input)}</p>
+          <p><strong>Tariff:</strong> ₹1,200 (Added to Guest Folio)</p>
+        </div>`,
+        [
+          { label: '🛏️ Book a Room', cmd: 'Book a room' },
+          { label: '📋 View Guest Folio', cmd: 'My folio' }
         ]
       );
     }
 
     // ============================================================================
-    // MODULE C: INTERACTIVE AMENITIES CATALOG & DIRECT SLOT RESERVATION (#AMN-XXXX)
+    // FLOW 3: HOTEL AMENITIES & TIME-SLOT RESERVATION (#AMN-XXXX)
     // ============================================================================
-    function handleAmenitiesIntent(lower, entities) {
-      // Direct shortcut if user says "book spa at 5pm" or "book rooftop dinner"
+    function handleAmenitiesRequest(lower) {
       if (lower.includes('spa') || lower.includes('massage')) {
-        startAmenitySlotBooking('spa', entities.preferredTime);
+        reserveAmenitySlot('spa', '6:00 PM');
         return;
       }
-      if (lower.includes('dinner') || lower.includes('dining') || lower.includes('rooftop') || lower.includes('sky lounge')) {
-        startAmenitySlotBooking('dining', entities.preferredTime);
+      if (lower.includes('dinner') || lower.includes('dining') || lower.includes('rooftop')) {
+        reserveAmenitySlot('dining', '8:00 PM');
         return;
       }
       if (lower.includes('pool') || lower.includes('cabana')) {
-        startAmenitySlotBooking('pool', entities.preferredTime);
+        reserveAmenitySlot('pool', '5:00 PM');
         return;
       }
 
-      const cardsHTML = `
-        <p class="mb-3">Welcome to AuraStay's 5-star wellness, dining, and leisure facilities. You can reserve a preferred time slot directly below:</p>
-        <div class="space-y-2.5">
-          ${HOTEL_KB.amenities.map(item => `
-            <div class="p-3 rounded-xl bg-luxury-ivory/80 border border-slate-200 text-xs">
-              <div class="flex items-start justify-between gap-2">
-                <div class="font-bold text-luxury-navy text-sm flex items-center gap-2">
-                  <i class="fa-solid ${item.icon} text-luxury-teal"></i>
-                  <span>${item.title}</span>
-                </div>
-                <span class="text-[11px] font-bold text-luxury-teal shrink-0">${item.priceLabel}</span>
-              </div>
-              <p class="text-slate-600 mt-1">${item.desc}</p>
-              <div class="flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-slate-500 mt-1.5 pt-1.5 border-t border-slate-200/70">
-                <span><strong>Location:</strong> ${item.location}</span>
-                <span><strong>Hours:</strong> ${item.hours}</span>
-                <span><strong>Dress Code:</strong> ${item.dressCode}</span>
-              </div>
-              <button
-                type="button"
-                onclick="startAmenitySlotBooking('${item.id}')"
-                class="mt-2.5 w-full py-1.5 px-3 rounded-lg bg-luxury-navy hover:bg-luxury-teal text-white text-xs font-semibold transition cursor-pointer"
-              >
-                Reserve ${item.title.split(' ')[0]} Slot
-              </button>
-            </div>
-          `).join('')}
+      const cards = CATALOG.amenities.map(a => `
+        <div class="p-3 rounded-xl bg-brand-ivory border border-slate-200 text-xs">
+          <div class="flex items-start justify-between gap-2">
+            <strong class="text-sm text-slate-900"><i class="fa-solid ${a.icon} text-brand-teal mr-1.5"></i>${a.name}</strong>
+            <span class="font-bold text-brand-teal shrink-0">${a.priceText}</span>
+          </div>
+          <p class="text-slate-600 mt-1">${a.desc}</p>
+          <p class="text-[11px] text-slate-500 mt-1"><strong>Hours:</strong> ${a.hours} • <strong>Location:</strong> ${a.location}</p>
+          <button
+            type="button"
+            onclick="reserveAmenitySlot('${a.id}', '6:00 PM')"
+            class="mt-2 w-full py-1.5 px-3 rounded-lg bg-brand-teal hover:bg-brand-tealDark text-white font-semibold transition cursor-pointer"
+          >
+            Reserve Preferred Slot
+          </button>
         </div>
-      `;
+      `).join('');
 
-      appendBotMessage(cardsHTML, [
-        { label: '💆 Book 6:00 PM Spa', prompt: 'Book spa at 6:00 PM' },
-        { label: '🍽️ Book 8:00 PM Rooftop Dinner', prompt: 'Book rooftop dinner at 8:00 PM' },
-        { label: '🏊 Reserve Pool Cabana', prompt: 'Book pool cabana' }
-      ]);
-    }
-
-    function startAmenitySlotBooking(amenityId, prefillTime = null) {
-      const amenity = HOTEL_KB.amenities.find(a => a.id === amenityId) || HOTEL_KB.amenities[0];
-
-      if (prefillTime) {
-        finalizeAmenityBooking(amenity, prefillTime);
-        return;
-      }
-
-      state.activeFlow = 'amenityBooking';
-      state.flowStep = 'slotTime';
-      state.flowDraft = { amenity };
-
-      const suggestedSlots = amenity.id === 'dining'
-        ? ['7:30 PM', '8:00 PM', '9:00 PM']
-        : amenity.id === 'pool'
-          ? ['7:30 AM', '10:30 AM', '5:00 PM']
-          : ['11:00 AM', '4:00 PM', '6:00 PM'];
-
-      appendBotMessage(
-        `I would be delighted to reserve a slot for <strong>${amenity.title}</strong> (${amenity.priceLabel}).<br/><br/>
-        Which <strong>preferred time slot</strong> would you like today or tomorrow?`,
+      addBotMessage(
+        `<p class="mb-2.5">Explore AuraStay's wellness, dining, and leisure amenities:</p>
+         <div class="space-y-2">${cards}</div>`,
         [
-          ...suggestedSlots.map(t => ({ label: `🕒 ${t}`, prompt: t })),
-          { label: '❌ Cancel', prompt: 'cancel' }
+          { label: '💆 Book Spa (6:00 PM)', cmd: 'Book spa' },
+          { label: '🍽️ Reserve Rooftop Dinner', cmd: 'Book rooftop dinner' },
+          { label: '🏊 Reserve Pool Cabana', cmd: 'Book pool cabana' }
         ]
       );
     }
 
-    function handleAmenityBookingStep(input) {
-      const amenity = state.flowDraft.amenity;
-      if (input.length < 2) {
-        appendBotMessage(`⚠️ Please specify a preferred time slot (e.g., <em>6:00 PM</em>).`);
-        return;
-      }
-      finalizeAmenityBooking(amenity, input);
-    }
-
-    function finalizeAmenityBooking(amenity, timeSlot) {
+    function reserveAmenitySlot(amenityId, slotTime) {
+      const item = CATALOG.amenities.find(a => a.id === amenityId) || CATALOG.amenities[0];
       const code = 'AMN-' + Math.floor(1000 + Math.random() * 9000);
-      state.amenityBookings.push({
+
+      appState.folio.push({
         id: code,
-        title: amenity.title,
-        timeSlot,
-        location: amenity.location,
-        price: amenity.price
+        category: 'Amenity',
+        title: item.name,
+        subtitle: `Reserved Slot: ${slotTime} • ${item.location}`,
+        amount: item.price
       });
 
-      state.activeFlow = null;
-      state.flowStep = null;
-      state.flowDraft = {};
+      logIntent('AMENITY_SLOT_RESERVED', 99, true);
+      renderFolioPanel();
+      notifyToast(`${item.name} Reserved (#${code})!`, 'success');
 
-      recordTelemetry('AMENITY_SLOT_CONFIRMED', 0.99, true, { code, amenity: amenity.title, timeSlot });
-      renderGuestFolio();
-      showToast(`${amenity.title} reserved (#${code})!`, 'success');
-
-      appendBotMessage(
-        `<div class="p-3.5 rounded-xl bg-emerald-50/80 border border-emerald-300 text-xs space-y-1">
+      addBotMessage(
+        `<div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-300 text-xs space-y-1">
           <div class="flex justify-between font-bold text-emerald-950">
-            <span><i class="fa-solid fa-circle-check text-emerald-600 mr-1.5"></i>Amenity Slot Confirmed</span>
-            <span class="font-mono text-emerald-800">#${code}</span>
+            <span><i class="fa-solid fa-circle-check text-emerald-600 mr-1.5"></i>Amenity Reservation Confirmed</span>
+            <span class="font-mono text-brand-teal">#${code}</span>
           </div>
-          <p class="text-slate-800"><strong>Facility:</strong> ${amenity.title}</p>
-          <p class="text-slate-800"><strong>Reserved Time:</strong> ${escapeHTML(timeSlot)} • ${amenity.location}</p>
-          <p class="text-slate-600"><strong>Charge:</strong> ${amenity.price > 0 ? `$${amenity.price} (Added to Guest Folio)` : 'Complimentary for In-House Guests'}</p>
+          <p><strong>Facility:</strong> ${item.name}</p>
+          <p><strong>Time &amp; Location:</strong> ${slotTime} at ${item.location}</p>
+          <p><strong>Fee:</strong> ${item.price > 0 ? formatINR(item.price) : 'Complimentary for Guests'}</p>
         </div>`,
         [
-          { label: '🛏️ Suggest a Room', prompt: 'Suggest a room' },
-          { label: '🗺️ Plan Sightseeing', prompt: 'Plan a sightseeing trip' },
-          { label: '📋 View My Folio', prompt: 'View my folio' }
+          { label: '🛏️ Book a Room', cmd: 'Book a room' },
+          { label: '🗺️ Plan Sightseeing Tour', cmd: 'Plan a 2 day trip' },
+          { label: '📋 View Guest Folio', cmd: 'My folio' }
         ]
       );
     }
 
-    // ============================================================================
-    // MODULE D: HUMAN FRONT-DESK SERVICES (EXPRESS CHECK-IN, ROOM SERVICE, ESCALATION)
-    // ============================================================================
-    function renderFrontDeskServicesCard() {
-      const html = `
-        <p class="mb-2.5">Our 5-Star Reception Desk is at your service 24/7. How may I assist you right now?</p>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
-          <button onclick="triggerQuickPrompt('Express check-in')" class="p-3 rounded-xl bg-luxury-ivory hover:bg-luxury-goldSoft border border-slate-200 text-left transition cursor-pointer">
-            <div class="font-bold text-luxury-navy"><i class="fa-solid fa-key text-luxury-gold mr-1.5"></i>Digital Express Check-In</div>
-            <p class="text-[11px] text-slate-500 mt-0.5">Verify Booking ID & issue mobile room key</p>
-          </button>
-          <button onclick="triggerQuickPrompt('Request late checkout')" class="p-3 rounded-xl bg-luxury-ivory hover:bg-luxury-goldSoft border border-slate-200 text-left transition cursor-pointer">
-            <div class="font-bold text-luxury-navy"><i class="fa-solid fa-clock text-luxury-teal mr-1.5"></i>Late Check-Out (1:30 PM)</div>
-            <p class="text-[11px] text-slate-500 mt-0.5">Instant priority departure extension</p>
-          </button>
-          <button onclick="triggerQuickPrompt('Order vegetarian room service')" class="p-3 rounded-xl bg-luxury-ivory hover:bg-luxury-goldSoft border border-slate-200 text-left transition cursor-pointer">
-            <div class="font-bold text-luxury-navy"><i class="fa-solid fa-bowl-food text-emerald-600 mr-1.5"></i>In-Room Dining & Housekeeping</div>
-            <p class="text-[11px] text-slate-500 mt-0.5">Pure-Veg meals, extra towels & room care</p>
-          </button>
-          <button onclick="triggerQuickPrompt('Luggage storage bell desk')" class="p-3 rounded-xl bg-luxury-ivory hover:bg-luxury-goldSoft border border-slate-200 text-left transition cursor-pointer">
-            <div class="font-bold text-luxury-navy"><i class="fa-solid fa-suitcase text-amber-600 mr-1.5"></i>Bell Desk & Luggage Vault</div>
-            <p class="text-[11px] text-slate-500 mt-0.5">Secure baggage hold before/after check-out</p>
-          </button>
-        </div>
-      `;
-      appendBotMessage(html, [
-        { label: '🔑 Express Check-In', prompt: 'Express check-in' },
-        { label: '🥗 Vegetarian Room Service', prompt: 'Order vegetarian room service' },
-        { label: '👨‍💼 Talk to Front Desk Manager', prompt: 'Talk to front desk manager' }
-      ]);
+    function handleAmenityFlow() {
+      appState.flow = null;
     }
 
-    function startExpressCheckIn(entities) {
-      if (entities.referenceId) {
-        processExpressCheckInId(entities.referenceId);
-        return;
-      }
-
-      if (state.bookings.length > 0) {
-        const latest = state.bookings[state.bookings.length - 1];
-        processExpressCheckInId(latest.id);
-        return;
-      }
-
-      state.activeFlow = 'expressCheckIn';
-      state.flowStep = 'bookingId';
-      appendBotMessage(
-        `Welcome to <strong>AuraStay Digital Express Check-In</strong>! 🔑<br/><br/>
-        Please share your <strong>Reservation ID</strong> (e.g., <code>AUR-1234</code>), or book a suite first if you don't have one yet:`,
+    // ============================================================================
+    // FLOW 4: HUMAN RECEPTIONIST FRONT-DESK OPERATIONS (#DSK-XXXX)
+    // ============================================================================
+    function showFrontDeskDirectory() {
+      addBotMessage(
+        `<p class="mb-2">Our <strong>24/7 Front Desk</strong> can immediately assist with:</p>
+         <ul class="text-xs text-slate-700 space-y-1.5 bg-brand-ivory p-3 rounded-xl border border-slate-200">
+           <li><strong>• Digital Express Check-In:</strong> Activate mobile suite key using your Booking ID</li>
+           <li><strong>• Late Check-Out (1:30 PM):</strong> Complimentary departure extension</li>
+           <li><strong>• Bell-Desk Luggage Storage:</strong> Secure baggage hold before/after check-out</li>
+           <li><strong>• Pure-Veg In-Room Dining &amp; Housekeeping:</strong> 24-hour suite service</li>
+           <li><strong>• Check-In / Cancellation Policy:</strong> 2:00 PM Check-In, 11:00 AM Check-Out, Free cancellation 24h prior</li>
+         </ul>`,
         [
-          { label: '🛎️ Book a Suite First', prompt: 'Suggest a room' },
-          { label: '❌ Cancel', prompt: 'cancel' }
+          { label: '🔑 Express Check-In', cmd: 'Express check-in' },
+          { label: '⏰ Late Check-Out (1:30 PM)', cmd: 'Late check-out' },
+          { label: '🥗 Order Room Service', cmd: 'Order room service' },
+          { label: '🧳 Luggage Storage', cmd: 'Luggage storage' }
         ]
       );
     }
 
-    function handleExpressCheckInStep(input, entities) {
-      const id = entities.referenceId || input.toUpperCase().replace(/^#/, '');
-      state.activeFlow = null;
-      state.flowStep = null;
-      processExpressCheckInId(id);
-    }
+    function startExpressCheckIn(rawText) {
+      const idMatch = rawText.match(/#?AUR-\d{4}/i);
+      const existingRoom = appState.folio.find(f => f.category === 'Room');
 
-    function processExpressCheckInId(id) {
-      const found = state.bookings.find(b => b.id === id);
-      if (!found) {
-        appendBotMessage(
-          `I couldn't locate reservation <strong>#${escapeHTML(id)}</strong> in today's arrival manifest. Please verify your Booking ID or create a new confirmed reservation below:`,
-          [{ label: '🛏️ Make a New Reservation', prompt: 'Suggest a room' }]
+      if (idMatch || existingRoom) {
+        const ref = idMatch ? idMatch[0].toUpperCase().replace(/^#/, '') : existingRoom.id;
+        createFrontDeskTicket(
+          `Express Check-In Completed (#${ref})`,
+          'Digital mobile room key activated for Suite #504. Bell desk notified.'
         );
         return;
       }
 
-      found.checkedIn = true;
-      const roomNum = Math.floor(401 + Math.random() * 450);
-      createFrontDeskTicket(
-        `Express Check-In Completed (#${found.id})`,
-        `Digital Key activated for Suite #${roomNum} (${found.roomName}). Bell desk notified.`
+      appState.flow = 'checkin';
+      addBotMessage(
+        `Please enter your <strong>Room Booking ID</strong> (e.g., <code>AUR-1234</code>) for Digital Express Check-In, or book a suite first:`,
+        [
+          { label: '🛏️ Book a Room First', cmd: 'Book a room' },
+          { label: '❌ Cancel', cmd: 'cancel' }
+        ]
       );
     }
 
-    function startRoomServiceOrHousekeeping(lower) {
-      if (/(towel|clean|housekeeping|ac|maintenance|extra bed)/i.test(lower)) {
-        createFrontDeskTicket(
-          'Priority Housekeeping & Suite Care',
-          'Executive Housekeeper dispatched to your suite (ETA: 10 minutes).'
-        );
+    function handleCheckInFlow(input) {
+      appState.flow = null;
+      const cleanId = input.toUpperCase().replace(/^#/, '');
+      createFrontDeskTicket(
+        `Express Check-In Registered (#${cleanId})`,
+        'Mobile room key issued at Front Desk. Please present photo ID upon arrival.'
+      );
+    }
+
+    function startCancellationFlow(rawText) {
+      const idMatch = rawText.match(/#?(AUR|TRV|AMN|DSK)-\d{4}/i);
+      if (idMatch) {
+        cancelFolioById(idMatch[0].toUpperCase().replace(/^#/, ''));
+        return;
+      }
+      if (appState.folio.length === 0) {
+        addBotMessage(`You don't have any active reservations in your Guest Folio right now.`);
+        return;
+      }
+      appState.flow = 'cancel';
+      addBotMessage(
+        `Select a reservation below to cancel with <strong>zero cancellation fee</strong>:`,
+        appState.folio.map(item => ({
+          label: `Cancel #${item.id} (${item.title})`,
+          cmd: item.id
+        }))
+      );
+    }
+
+    function handleCancelFlow(input) {
+      appState.flow = null;
+      cancelFolioById(input.toUpperCase().replace(/^#/, ''));
+    }
+
+    function cancelFolioById(id) {
+      const idx = appState.folio.findIndex(item => item.id === id);
+      if (idx === -1) {
+        addBotMessage(`I couldn't find reservation <strong>#${escapeHTML(id)}</strong> in your active folio.`);
+        return;
+      }
+      const removed = appState.folio.splice(idx, 1)[0];
+      renderFolioPanel();
+      notifyToast(`Cancelled #${removed.id} with zero fee`, 'warn');
+      addBotMessage(`Your reservation <strong>#${removed.id} (${removed.title})</strong> has been cancelled with zero penalty, and your Guest Folio has been updated.`);
+    }
+
+    function createFrontDeskTicket(title, detail) {
+      const ticketId = 'DSK-' + Math.floor(1000 + Math.random() * 9000);
+      appState.folio.push({
+        id: ticketId,
+        category: 'Front Desk',
+        title,
+        subtitle: detail,
+        amount: 0
+      });
+      renderFolioPanel();
+      notifyToast(`Front-Desk Ticket #${ticketId} Dispatched!`, 'success');
+
+      addBotMessage(
+        `<div class="p-3.5 rounded-xl bg-brand-goldLight/60 border border-brand-gold/60 text-xs space-y-1">
+          <div class="flex justify-between font-bold text-slate-900">
+            <span><i class="fa-solid fa-bell-concierge text-brand-gold mr-1.5"></i>${escapeHTML(title)}</span>
+            <span class="font-mono text-brand-teal">#${ticketId}</span>
+          </div>
+          <p class="text-slate-700">${escapeHTML(detail)}</p>
+        </div>`,
+        [
+          { label: '📋 View Guest Folio', cmd: 'My folio' },
+          { label: '🛏️ Book a Room', cmd: 'Book a room' }
+        ]
+      );
+    }
+
+    // ============================================================================
+    // RIGHT SIDEBAR RENDERING (GUEST FOLIO & ANALYTICS/QA)
+    // ============================================================================
+    function renderFolioPanel() {
+      const container = document.getElementById('folioListContainer');
+      const totalEl = document.getElementById('folioTotalAmount');
+      const badgeEl = document.getElementById('folioItemCountBadge');
+      const mobileBadgeEl = document.getElementById('mobileFolioCount');
+
+      const totalAmount = appState.folio.reduce((sum, item) => sum + (item.amount || 0), 0);
+      totalEl.textContent = formatINR(totalAmount);
+      badgeEl.textContent = `${appState.folio.length} Item${appState.folio.length === 1 ? '' : 's'}`;
+      mobileBadgeEl.textContent = appState.folio.length;
+
+      if (appState.folio.length === 0) {
+        container.innerHTML = `
+          <div class="p-5 rounded-xl bg-brand-ivory border border-dashed border-slate-300 text-center text-xs text-slate-500">
+            <i class="fa-solid fa-suitcase text-slate-400 text-lg mb-1.5 block"></i>
+            No bookings yet. Ask Aria to book a room, plan a tour, or reserve a spa slot!
+          </div>
+        `;
         return;
       }
 
-      state.activeFlow = 'roomService';
-      state.flowStep = 'selectDish';
-      const menuHTML = `
-        <p class="mb-2.5">Our 24-Hour In-Room Dining Kitchen (with dedicated Pure-Veg prep) is ready! Select a dish to order:</p>
-        <div class="space-y-2">
-          ${HOTEL_KB.inRoomMenu.map(dish => `
+      container.innerHTML = appState.folio.map(item => `
+        <div class="p-3 rounded-xl bg-brand-ivory border border-slate-200 text-xs space-y-1">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-brand-tealLight text-brand-teal">${item.category} • #${item.id}</span>
+              <h4 class="font-bold text-slate-900 mt-1">${escapeHTML(item.title)}</h4>
+            </div>
+            <span class="font-bold text-brand-teal shrink-0">${item.amount > 0 ? formatINR(item.amount) : 'Complimentary'}</span>
+          </div>
+          <p class="text-[11px] text-slate-600">${escapeHTML(item.subtitle)}</p>
+          <div class="flex justify-end pt-1">
             <button
               type="button"
-              onclick="triggerQuickPrompt('${dish.name} ($${dish.price})')"
-              class="w-full p-2.5 rounded-xl bg-luxury-ivory hover:bg-luxury-goldSoft border border-slate-200 text-xs flex items-center justify-between text-left transition cursor-pointer"
+              onclick="cancelFolioById('${item.id}')"
+              class="text-[11px] font-semibold text-rose-600 hover:underline cursor-pointer"
             >
-              <span class="font-medium text-luxury-navy">${dish.name}</span>
-              <span class="font-bold text-luxury-teal ml-2 shrink-0">$${dish.price}</span>
+              Cancel Item
             </button>
-          `).join('')}
+          </div>
         </div>
-      `;
-      appendBotMessage(menuHTML, [{ label: '❌ Cancel Order', prompt: 'cancel' }]);
+      `).join('');
+
+      renderStatsPanel();
     }
 
-    function handleRoomServiceStep(input) {
-      state.activeFlow = null;
-      state.flowStep = null;
-      createFrontDeskTicket(
-        'In-Room Dining Order Placed',
-        `Chef preparing: ${input}. Estimated suite delivery: 25 minutes.`
-      );
+    function renderStatsPanel() {
+      document.getElementById('statTotalMsgs').textContent = appState.stats.totalMessages;
+      document.getElementById('statConfirmedCount').textContent = appState.folio.length;
+
+      const turns = appState.stats.userTurns;
+      const resolvedPct = turns === 0 ? 100 : Math.round((appState.stats.resolvedTurns / turns) * 100);
+      const fallbackPct = turns === 0 ? 0 : Math.round((appState.stats.fallbackTurns / turns) * 100);
+
+      document.getElementById('statResolvedRate').textContent = `${resolvedPct}%`;
+      document.getElementById('statFallbackRate').textContent = `${fallbackPct}%`;
+      document.getElementById('statLastIntent').textContent = appState.stats.lastIntent;
+      document.getElementById('statConfidence').textContent = `${appState.stats.lastConfidence}% Conf`;
     }
 
-    function createFrontDeskTicket(title, summary) {
-      const ticketId = 'DSK-' + Math.floor(1000 + Math.random() * 9000);
-      state.serviceTickets.push({
-        id: ticketId,
-        title,
-        summary,
-        time: getCurrentTime()
-      });
-
-      renderGuestFolio();
-      showToast(`Front-Desk Ticket #${ticketId} Dispatched!`, 'success');
-
-      appendBotMessage(
-        `<div class="p-3.5 rounded-xl bg-amber-50/80 border border-amber-300 text-xs space-y-1">
-          <div class="flex justify-between font-bold text-luxury-navy">
-            <span><i class="fa-solid fa-bell-concierge text-luxury-gold mr-1.5"></i>${escapeHTML(title)}</span>
-            <span class="font-mono text-amber-800">#${ticketId}</span>
-          </div>
-          <p class="text-slate-700">${escapeHTML(summary)}</p>
-        </div>`,
-        [
-          { label: '📋 View My Folio', prompt: 'View my folio' },
-          { label: '🗺️ Plan Sightseeing', prompt: 'Plan a sightseeing trip' }
-        ]
-      );
+    function copyTextSafe(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        notifyToast('Copied to clipboard!', 'success');
+      } catch (err) {
+        notifyToast('Please select and copy text manually.', 'warn');
+      }
+      document.body.removeChild(ta);
     }
 
-    function escalateToManager() {
-      const ticketId = 'DSK-' + Math.floor(1000 + Math.random() * 9000);
-      state.serviceTickets.push({
-        id: ticketId,
-        title: 'VIP Escalation — Duty Manager',
-        summary: 'Duty Manager Vikramaditya Rao alerted for immediate personal call/lobby assistance.',
-        time: getCurrentTime()
-      });
-      renderGuestFolio();
-      showToast(`Duty Manager Escalation #${ticketId} Created!`, 'warning');
-
-      appendBotMessage(
-        `<div class="p-3.5 rounded-xl bg-luxury-navy text-white text-xs space-y-1.5 border border-luxury-gold">
-          <div class="flex justify-between font-bold text-luxury-gold">
-            <span><i class="fa-solid fa-headset mr-1.5"></i>Live Front Desk Manager Connected</span>
-            <span class="font-mono">#${ticketId}</span>
-          </div>
-          <p class="text-slate-200">I have alerted <strong>Vikramaditya Rao (Duty Front Desk Manager)</strong> with your full session context. He will assist you personally within 2 minutes at the lobby desk or via your suite extension <strong>#100</strong>.</p>
-        </div>`,
-        [{ label: '📋 View My Folio', prompt: 'View my folio' }]
-      );
-    }
-
-    function renderHotelPolicies() {
-      appendBotMessage(
-        `<p class="mb-2">Here are <strong>AuraStay's</strong> official guest policies:</p>
-        <ul class="space-y-1.5 text-xs text-slate-700 bg-luxury-ivory p-3.5 rounded-xl border border-slate-200">
-          <li><i class="fa-solid fa-clock text-luxury-teal mr-2"></i><strong>Check-In / Check-Out:</strong> 2:00 PM Check-in | 11:00 AM Check-out (Complimentary express digital check-in available).</li>
-          <li><i class="fa-solid fa-rotate-left text-luxury-teal mr-2"></i><strong>Flexible Cancellation:</strong> 100% free cancellation up to 24 hours prior to check-in.</li>
-          <li><i class="fa-solid fa-id-card text-luxury-teal mr-2"></i><strong>Identification:</strong> Government photo ID / Passport required for all adult guests.</li>
-          <li><i class="fa-solid fa-utensils text-luxury-teal mr-2"></i><strong>Dietary Care:</strong> Separate Pure-Vegetarian & Jain kitchen facilities available 24/7.</li>
-        </ul>`,
-        [
-          { label: '🛎️ Suggest & Book a Room', prompt: 'Suggest a room' },
-          { label: '🔑 Express Check-In', prompt: 'Express check-in' }
-        ]
-      );
-    }
-
-    function renderFolioInChat() {
-      const totalItems = state.bookings.length + state.travelPlans.length + state.amenityBookings.length;
-      if (totalItems === 0 && state.serviceTickets.length === 0) {
-        appendBotMessage(
-          `Your <strong>Guest Folio</strong> is currently empty. Would you like me to recommend a suite or plan a sightseeing tour?`,
-          [
-            { label: '🛏️ Suggest a Room', prompt: 'Suggest a room' },
-            { label: '🗺️ Plan Sightseeing Trip', prompt: 'Plan a sightseeing trip' }
-          ]
-        );
+    function copyFullReceipt() {
+      if (appState.folio.length === 0) {
+        notifyToast('Your Guest Folio is currently empty.', 'warn');
         return;
       }
-
-      openSidebarTab('folio');
-      appendBotMessage(
-        `I have opened your live <strong>Guest Folio & Itinerary</strong> in the console panel so you can review all confirmed rooms, travel passes, amenity slots, and itemized charges!`,
-        [
-          { label: '➕ Book Another Room', prompt: 'Suggest a room' },
-          { label: '🗺️ Add Sightseeing Tour', prompt: 'Plan a sightseeing trip' }
-        ]
-      );
+      const total = appState.folio.reduce((s, i) => s + (i.amount || 0), 0);
+      const lines = appState.folio.map(i => `#${i.id} [${i.category}] ${i.title} - ${i.amount > 0 ? formatINR(i.amount) : 'Free'}`);
+      copyTextSafe(`AURASTAY GUEST FOLIO SUMMARY\n${lines.join('\n')}\nTOTAL: ${formatINR(total)}`);
     }
 
     // ============================================================================
-    // MODULE E: LIVE GUEST FOLIO RENDERER, TABS & INTERNSHIP QA SUITE (WEEKS 4–5)
+    // PANEL TABS & 1-CLICK REVIEWER DEMO TESTS
     // ============================================================================
-    function renderGuestFolio() {
-      const roomsEl = document.getElementById('folioRoomsList');
-      const travelEl = document.getElementById('folioTravelList');
-      const amenitiesEl = document.getElementById('folioAmenitiesList');
-      const requestsEl = document.getElementById('folioRequestsList');
+    function switchTab(tab) {
+      const folioBtn = document.getElementById('tabFolioBtn');
+      const analyticsBtn = document.getElementById('tabAnalyticsBtn');
+      const panelFolio = document.getElementById('panelFolio');
+      const panelAnalytics = document.getElementById('panelAnalytics');
 
-      let grandTotal = 0;
-
-      // 1. Rooms
-      if (state.bookings.length === 0) {
-        roomsEl.innerHTML = `<div class="p-3 rounded-xl bg-luxury-ivory border border-dashed border-slate-300 text-xs text-slate-500 text-center">No room reservations yet.</div>`;
+      if (tab === 'folio') {
+        folioBtn.className = 'py-2 px-3 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1.5 cursor-pointer bg-white text-brand-teal shadow-xs';
+        analyticsBtn.className = 'py-2 px-3 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1.5 cursor-pointer text-slate-600 hover:text-slate-900';
+        panelFolio.classList.remove('hidden');
+        panelAnalytics.classList.add('hidden');
       } else {
-        roomsEl.innerHTML = state.bookings.map(b => {
-          grandTotal += b.total;
-          return `
-            <div class="p-3 rounded-xl bg-luxury-ivory border border-slate-200 text-xs space-y-1">
-              <div class="flex items-center justify-between font-bold text-luxury-navy">
-                <span>#${b.id} • ${b.roomName}</span>
-                <span class="text-luxury-teal">$${b.total}</span>
-              </div>
-              <p class="text-slate-600">${escapeHTML(b.guestName)} • ${b.checkIn} → ${b.checkOut} (${b.nights}N)</p>
-              <div class="flex items-center justify-between pt-1.5 border-t border-slate-200/80">
-                <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800">${b.checkedIn ? 'Checked-In ✓' : 'Confirmed'}</span>
-                <button onclick="cancelFolioItem('room', '${b.id}')" class="text-rose-600 hover:underline font-semibold text-[11px] cursor-pointer">Cancel</button>
-              </div>
-            </div>
-          `;
-        }).join('');
-      }
-
-      // 2. Travel Plans
-      if (state.travelPlans.length === 0) {
-        travelEl.innerHTML = `<div class="p-3 rounded-xl bg-luxury-ivory border border-dashed border-slate-300 text-xs text-slate-500 text-center">No travel itineraries confirmed yet.</div>`;
-      } else {
-        travelEl.innerHTML = state.travelPlans.map(t => {
-          grandTotal += t.price;
-          return `
-            <div class="p-3 rounded-xl bg-luxury-ivory border border-slate-200 text-xs space-y-1">
-              <div class="flex items-center justify-between font-bold text-luxury-navy">
-                <span class="truncate pr-2">#${t.id} • ${escapeHTML(t.title)}</span>
-                <span class="text-luxury-teal shrink-0">$${t.price}</span>
-              </div>
-              <p class="text-slate-600">${t.date} • ${escapeHTML(t.guestName)}</p>
-              <div class="flex justify-end pt-1">
-                <button onclick="cancelFolioItem('travel', '${t.id}')" class="text-rose-600 hover:underline font-semibold text-[11px] cursor-pointer">Remove</button>
-              </div>
-            </div>
-          `;
-        }).join('');
-      }
-
-      // 3. Amenities
-      if (state.amenityBookings.length === 0) {
-        amenitiesEl.innerHTML = `<div class="p-3 rounded-xl bg-luxury-ivory border border-dashed border-slate-300 text-xs text-slate-500 text-center">No spa or dining slots reserved yet.</div>`;
-      } else {
-        amenitiesEl.innerHTML = state.amenityBookings.map(a => {
-          grandTotal += a.price;
-          return `
-            <div class="p-3 rounded-xl bg-luxury-ivory border border-slate-200 text-xs space-y-1">
-              <div class="flex items-center justify-between font-bold text-luxury-navy">
-                <span class="truncate pr-2">#${a.id} • ${a.title}</span>
-                <span class="text-luxury-teal shrink-0">${a.price > 0 ? `$${a.price}` : 'Free'}</span>
-              </div>
-              <p class="text-slate-600">Slot: <strong>${escapeHTML(a.timeSlot)}</strong></p>
-              <div class="flex justify-end pt-1">
-                <button onclick="cancelFolioItem('amenity', '${a.id}')" class="text-rose-600 hover:underline font-semibold text-[11px] cursor-pointer">Cancel Slot</button>
-              </div>
-            </div>
-          `;
-        }).join('');
-      }
-
-      // 4. Front-Desk Requests
-      if (state.serviceTickets.length === 0) {
-        requestsEl.innerHTML = `<div class="p-3 rounded-xl bg-luxury-ivory border border-dashed border-slate-300 text-xs text-slate-500 text-center">No active housekeeping or desk tickets.</div>`;
-      } else {
-        requestsEl.innerHTML = state.serviceTickets.map(s => `
-          <div class="p-2.5 rounded-xl bg-amber-50/70 border border-amber-200 text-xs">
-            <div class="flex justify-between font-bold text-luxury-navy">
-              <span>#${s.id} • ${escapeHTML(s.title)}</span>
-              <span class="text-[10px] text-slate-400">${s.time}</span>
-            </div>
-            <p class="text-slate-600 text-[11px] mt-0.5">${escapeHTML(s.summary)}</p>
-          </div>
-        `).join('');
-      }
-
-      const activeCount = state.bookings.length + state.travelPlans.length + state.amenityBookings.length;
-      document.getElementById('folioGrandTotal').textContent = `$${grandTotal}`;
-      document.getElementById('folioActiveItemsCount').textContent = activeCount;
-      document.getElementById('headerFolioBadge').textContent = activeCount;
-      updateAnalyticsUI();
-    }
-
-    function cancelFolioItem(category, id) {
-      if (category === 'room') {
-        state.bookings = state.bookings.filter(b => b.id !== id);
-      } else if (category === 'travel') {
-        state.travelPlans = state.travelPlans.filter(t => t.id !== id);
-      } else if (category === 'amenity') {
-        state.amenityBookings = state.amenityBookings.filter(a => a.id !== id);
-      }
-      renderGuestFolio();
-      showToast(`Item #${id} cancelled from your Guest Folio.`, 'warning');
-      appendBotMessage(`I have updated your Guest Folio and cancelled <strong>#${id}</strong> with zero penalty.`);
-    }
-
-    function updateAnalyticsUI() {
-      document.getElementById('metricTotalMessages').textContent = state.analytics.totalMessages;
-      document.getElementById('metricBookings').textContent = state.bookings.length;
-      document.getElementById('metricTravelPlans').textContent = state.travelPlans.length;
-
-      const totalQ = state.analytics.userQueries;
-      const resolved = state.analytics.resolvedIntents;
-      const fallbacks = state.analytics.fallbacks;
-
-      const resolvedPct = totalQ === 0 ? 100 : Math.round((resolved / totalQ) * 100);
-      const fallbackPct = totalQ === 0 ? 0 : Math.round((fallbacks / totalQ) * 100);
-
-      document.getElementById('metricResolved').textContent = `${resolvedPct}%`;
-      document.getElementById('metricResolvedSub').textContent = `${resolved} / ${totalQ} matched`;
-      document.getElementById('metricFallback').textContent = `${fallbackPct}% (${fallbacks})`;
-
-      document.getElementById('inspectorIntent').textContent = state.analytics.lastIntent;
-      document.getElementById('inspectorConfidence').textContent = `${Number(state.analytics.lastConfidence).toFixed(2)} Conf`;
-      document.getElementById('inspectorEntities').textContent = JSON.stringify(state.analytics.lastEntities, null, 2);
-    }
-
-    // --- Sidebar Tab & Mobile Drawer Controls ---
-    function switchSidebarTab(tabName) {
-      const btnFolio = document.getElementById('tabBtnFolio');
-      const btnAnalytics = document.getElementById('tabBtnAnalytics');
-      const contentFolio = document.getElementById('tabContentFolio');
-      const contentAnalytics = document.getElementById('tabContentAnalytics');
-
-      if (tabName === 'folio') {
-        btnFolio.className = 'py-2.5 px-3 rounded-t-xl text-xs font-bold flex items-center justify-center gap-1.5 transition cursor-pointer bg-white text-luxury-navy';
-        btnAnalytics.className = 'py-2.5 px-3 rounded-t-xl text-xs font-bold flex items-center justify-center gap-1.5 transition cursor-pointer bg-white/10 text-slate-200 hover:bg-white/20';
-        contentFolio.classList.remove('hidden');
-        contentAnalytics.classList.add('hidden');
-      } else {
-        btnAnalytics.className = 'py-2.5 px-3 rounded-t-xl text-xs font-bold flex items-center justify-center gap-1.5 transition cursor-pointer bg-white text-luxury-navy';
-        btnFolio.className = 'py-2.5 px-3 rounded-t-xl text-xs font-bold flex items-center justify-center gap-1.5 transition cursor-pointer bg-white/10 text-slate-200 hover:bg-white/20';
-        contentAnalytics.classList.remove('hidden');
-        contentFolio.classList.add('hidden');
+        analyticsBtn.className = 'py-2 px-3 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1.5 cursor-pointer bg-white text-brand-teal shadow-xs';
+        folioBtn.className = 'py-2 px-3 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1.5 cursor-pointer text-slate-600 hover:text-slate-900';
+        panelAnalytics.classList.remove('hidden');
+        panelFolio.classList.add('hidden');
       }
     }
 
-    function openSidebarTab(tabName) {
-      switchSidebarTab(tabName);
-      const sidebar = document.getElementById('rightSidebar');
+    function openRightPanel(tab) {
+      switchTab(tab);
+      const panel = document.getElementById('rightPanel');
       if (window.innerWidth < 1024) {
-        sidebar.classList.remove('hidden');
-        sidebar.classList.add('fixed', 'inset-0', 'z-40', 'm-2.5', 'h-[calc(100vh-1.25rem)]', 'flex');
+        panel.classList.remove('hidden');
+        panel.classList.add('fixed', 'inset-0', 'z-40', 'm-3', 'h-[calc(100vh-1.5rem)]', 'flex');
       }
     }
 
-    function closeMobileSidebar() {
-      const sidebar = document.getElementById('rightSidebar');
-      sidebar.classList.add('hidden');
-      sidebar.classList.remove('fixed', 'inset-0', 'z-40', 'm-2.5', 'h-[calc(100vh-1.25rem)]', 'flex');
+    function closeMobilePanel() {
+      const panel = document.getElementById('rightPanel');
+      panel.classList.add('hidden');
+      panel.classList.remove('fixed', 'inset-0', 'z-40', 'm-3', 'h-[calc(100vh-1.5rem)]', 'flex');
     }
 
-    // --- 1-Click Automated QA Test Suite (Week 4 Deliverable) ---
-    function runQATest(scenario) {
-      if (window.innerWidth < 1024) closeMobileSidebar();
+    function runReviewerDemo(demoType) {
+      if (window.innerWidth < 1024) closeMobilePanel();
 
-      if (scenario === 'happy_booking') {
-        showToast('QA Test 1: Simulating Complete Happy Path Room Booking...', 'info');
-        state.activeFlow = 'roomBooking';
-        state.flowStep = 'specialRequests';
-        state.flowDraft = {
-          room: HOTEL_KB.rooms.ocean,
-          guestName: 'Ananya Deshmukh',
-          checkIn: getFutureDateISO(2),
-          checkOut: getFutureDateISO(5),
-          nights: 3,
-          guests: 2
+      if (demoType === 'room_booking') {
+        appState.flow = 'room';
+        appState.step = 'addons';
+        appState.draft = {
+          room: CATALOG.rooms.ocean,
+          checkIn: getISOOffset(1),
+          checkOut: getISOOffset(3),
+          nights: 2,
+          guests: 2,
+          guestName: 'Harsh Chaurasiya'
         };
-        processUserMessage('Pure-Veg Dining & High Floor');
-      } else if (scenario === 'past_date') {
-        showToast('QA Test 2: Simulating Past Date Validation Guard...', 'warning');
-        state.activeFlow = 'roomBooking';
-        state.flowStep = 'checkIn';
-        state.flowDraft = {
-          room: HOTEL_KB.rooms.deluxe,
-          guestName: 'QA Validator'
-        };
-        processUserMessage('2022-04-15');
-      } else if (scenario === 'capacity_overflow') {
-        showToast('QA Test 3: Simulating Room Capacity Overflow Check...', 'warning');
-        state.activeFlow = 'roomBooking';
-        state.flowStep = 'guests';
-        state.flowDraft = {
-          room: HOTEL_KB.rooms.deluxe,
-          guestName: 'QA Family',
-          checkIn: getFutureDateISO(3),
-          checkOut: getFutureDateISO(5),
+        processInput('Airport Chauffeur (+₹1,200)');
+      } else if (demoType === 'past_date_guard') {
+        appState.flow = 'room';
+        appState.step = 'dateAndNights';
+        appState.draft = { room: CATALOG.rooms.deluxe };
+        processInput('2023-05-10');
+      } else if (demoType === 'capacity_guard') {
+        appState.flow = 'room';
+        appState.step = 'guests';
+        appState.draft = {
+          room: CATALOG.rooms.deluxe,
+          checkIn: getISOOffset(2),
+          checkOut: getISOOffset(4),
           nights: 2
         };
-        processUserMessage('5');
-      } else if (scenario === 'travel_plan') {
-        showToast('QA Test 4: Simulating Travel Plan Confirmation...', 'info');
-        state.activeFlow = 'travelBooking';
-        state.flowStep = 'tourDate';
-        state.flowDraft = {
-          plan: HOTEL_KB.travelPlans.coastal,
-          guestName: 'Ananya Deshmukh'
-        };
-        processUserMessage(getFutureDateISO(3));
-      } else if (scenario === 'amenity_slot') {
-        showToast('QA Test 5: Simulating Spa Slot Reservation...', 'info');
-        state.activeFlow = null;
-        processUserMessage('Book spa at 6:00 PM');
-      } else if (scenario === 'escalation') {
-        showToast('QA Test 6: Simulating Late Checkout & Manager Escalation...', 'info');
-        state.activeFlow = null;
-        processUserMessage('Talk to front desk manager');
+        processInput('5');
+      } else if (demoType === 'travel_itinerary') {
+        appState.flow = null;
+        confirmTourBooking('day2');
+      } else if (demoType === 'spa_and_desk') {
+        appState.flow = null;
+        processInput('Book spa');
       }
     }
 
-    function resetConversationOnly() {
-      state.activeFlow = null;
-      state.flowStep = null;
-      state.flowDraft = {};
-      initReceptionWelcome();
-      showToast('Started a fresh reception conversation.', 'info');
+    function resetChatOnly() {
+      appState.flow = null;
+      appState.step = null;
+      appState.draft = {};
+      renderWelcome();
+      notifyToast('Chat reset to welcome screen', 'teal');
     }
 
-    function resetAllState() {
-      state.bookings = [];
-      state.travelPlans = [];
-      state.amenityBookings = [];
-      state.serviceTickets = [];
-      state.activeFlow = null;
-      state.flowStep = null;
-      state.flowDraft = {};
-      state.analytics = {
+    function resetEntireSession() {
+      appState.folio = [];
+      appState.flow = null;
+      appState.step = null;
+      appState.draft = {};
+      appState.stats = {
         totalMessages: 0,
-        userQueries: 0,
-        resolvedIntents: 0,
-        fallbacks: 0,
-        lastIntent: 'INIT_RECEPTION_GREETING',
-        lastConfidence: 1.0,
-        lastEntities: { role: 'receptionist', status: 'ready' }
+        userTurns: 0,
+        resolvedTurns: 0,
+        fallbackTurns: 0,
+        lastIntent: 'WELCOME_GREETING',
+        lastConfidence: 99
       };
-      renderGuestFolio();
-      updateAnalyticsUI();
-      initReceptionWelcome();
-      showToast('All Guest Folio records and QA metrics reset.', 'warning');
+      renderFolioPanel();
+      renderWelcome();
+      notifyToast('Guest Folio & Telemetry cleared', 'warn');
     }
   </script>
 </body>
